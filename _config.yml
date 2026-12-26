@@ -8,7 +8,12 @@ collections:
     permalink: /projects/:name/
   photos:
     output: false
+  clients:
+    output: true
+    permalink: /clients/:name/
 exclude: [README.md]
 defaults:
   - scope: { path: "", type: projects }
     values: { layout: project }
+  - scope: { path: "", type: clients }
+    values: { layout: client }

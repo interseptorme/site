@@ -12,7 +12,6 @@ image: ""
 summary: "Как люди учились всю свою историю: от первых ошибок до полёта на Марс."
 story: ""
 photos: []
-order: 40
 unconfirmed: false
 hidden: false
 ---

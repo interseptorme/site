@@ -12,7 +12,6 @@ image: ""
 summary: "Новогодний ролик телеканала."
 story: ""
 photos: []
-order: 50
 unconfirmed: false
 hidden: false
 ---

@@ -18,20 +18,25 @@ for (const p of document.querySelectorAll('.player')) {
     p.replaceChildren(f);
   });
 }
-const strips = [...document.querySelectorAll('.strip')], box = document.getElementById('filter');
+const strips = [...document.querySelectorAll('.strip')], box = document.getElementById('filter'), all = document.getElementById('all');
+const FIRST = 12;                                  // сколько проектов видно сразу
 const kinds = [...new Set(strips.map(s => s.dataset.kind))];
-if (kinds.length > 1) {
+let kind = 'Все', open = strips.length <= FIRST + 2;
+const draw = () => {
+  strips.forEach((s, i) => s.hidden = kind === 'Все' ? !open && i >= FIRST : s.dataset.kind !== kind);
+  if (all) { all.hidden = open || kind !== 'Все'; all.textContent = `Показать все проекты: ${strips.length}`; }
+};
+if (all) all.onclick = () => { open = true; draw(); strips[FIRST].querySelector('a')?.focus(); };
+if (box && kinds.length > 1) {
   box.hidden = false;
   for (const k of ['Все', ...kinds]) {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', k === 'Все');
-    b.onclick = () => {
-      for (const x of box.children) x.setAttribute('aria-pressed', x === b);
-      for (const s of strips) s.hidden = k !== 'Все' && s.dataset.kind !== k;
-    };
+    b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', k === kind);
+    b.onclick = () => { kind = k; for (const x of box.children) x.setAttribute('aria-pressed', x === b); draw(); };
     box.append(b);
   }
 }
+if (strips.length) draw();
 const reel = document.getElementById('reel');
 if (reel) {
   const go = d => reel.scrollBy({ left: d * reel.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });

@@ -1,0 +1,3 @@
+{%- comment -%} brand: страница клиента, чьё название встречается в поле "Клиент" проекта {%- endcomment -%}
+{%- assign brand = nil -%}{%- assign low = include.p.client | default: "" | downcase -%}
+{%- for b in site.clients -%}{%- unless b.hidden or brand -%}{%- assign bt = b.title | downcase | strip -%}{%- if bt != "" and low contains bt -%}{%- assign brand = b -%}{%- endif -%}{%- endunless -%}{%- endfor -%}

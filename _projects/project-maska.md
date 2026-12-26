@@ -12,7 +12,6 @@ image: ""
 summary: "Рекламные ролики шоу «Маска»."
 story: ""
 photos: []
-order: 100
 unconfirmed: false
 hidden: false
 ---

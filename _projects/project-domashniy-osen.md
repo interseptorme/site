@@ -12,7 +12,6 @@ image: ""
 summary: ""
 story: ""
 photos: []
-order: 90
 unconfirmed: false
 hidden: false
 ---

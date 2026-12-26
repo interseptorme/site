@@ -12,7 +12,6 @@ image: ""
 summary: "Одна и та же дорога дважды: в одиночку и с попутчиками, которые делят расходы. Рекламный ролик сервиса для ТВ."
 story: ""
 photos: []
-order: 60
 unconfirmed: false
 hidden: false
 ---

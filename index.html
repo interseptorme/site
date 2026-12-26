@@ -2,7 +2,7 @@
 layout: null
 ---
 {%- assign s = site.data.site -%}
-{%- assign list = site.projects | where_exp: "p", "p.hidden != true" | sort: "order" -%}
+{%- include list.html -%}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -15,7 +15,7 @@ layout: null
 <meta property="og:description" content="{{ s.intro | escape }}">
 <meta property="og:image" content="{{ '/assets/photos/camera.jpg' | absolute_url }}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <header class="hero">
@@ -42,16 +42,10 @@ layout: null
     <div class="filter" id="filter" role="group" aria-label="Тип проекта" hidden></div></div>
   <div class="board">
   {%- for p in list %}
-    {%- include cover.html p=p -%}
-    <{% if page_ok %}a href="{{ p.url | relative_url }}"{% else %}div{% endif %} class="strip {{ c }}" data-kind="{{ p.kind | escape }}">
-      <span class="kind">{{ p.kind | escape }}</span>
-      <span class="name">{{ p.title | escape }}</span>
-      <span class="client">{{ p.client | escape }}{% if p.unconfirmed %}<em>на подтверждении</em>{% endif %}</span>
-      <span class="year">{{ p.year }}</span>
-      {% if page_ok %}<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>{% endif %}
-    </{% if page_ok %}a{% else %}div{% endif %}>
+  {% include strip.html p=p %}
   {%- endfor %}
   </div>
+  <div class="wrap"><button type="button" class="all" id="all" hidden></button></div>
 </section>
 {%- assign shots = site.photos | where_exp: "p", "p.hidden != true" | sort: "order" %}
 {%- if shots.size > 0 or site.placeholders %}

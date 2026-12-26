@@ -1,0 +1,36 @@
+{%- assign s = site.data.site -%}{%- include list.html -%}
+{%- assign bt = page.title | downcase | strip -%}{%- assign mine = "" | split: "" -%}
+{%- for p in list -%}{%- assign low = p.client | default: "" | downcase -%}{%- if low contains bt -%}{%- assign mine = mine | push: p -%}{%- endif -%}{%- endfor -%}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+{% if page.hidden %}<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}">{% endif %}
+<title>{{ page.title | escape }}: проекты – {{ s.first_name | escape }} {{ s.last_name | escape }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{ s.first_name | escape }} {{ s.last_name | escape }}, {{ s.role | downcase | escape }}. Проекты: {{ page.title | escape }}">
+<meta property="og:title" content="{{ page.title | escape }}: проекты">
+<meta property="og:description" content="{{ s.first_name | escape }} {{ s.last_name | escape }}, {{ s.role | downcase | escape }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<main class="case brand">
+  <div class="wrap brand-top">
+    <nav><a href="{{ '/' | relative_url }}#work">Все проекты</a><a href="{{ '/' | relative_url }}">{{ s.first_name | escape }} {{ s.last_name | escape }}</a></nav>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="for">Проектов: {{ mine.size }}</p>
+    {% if page.about and page.about != '' %}<p class="about-client">{{ page.about | escape }}</p>{% endif %}
+  </div>
+  <div class="wrap"><div class="board mini">
+  {%- for p in mine %}
+  {% include strip.html p=p mini=true %}
+  {%- endfor %}
+  </div>
+  {%- assign others = site.clients | where_exp: "b", "b.hidden != true" | where_exp: "b", "b.url != page.url" | sort: "title" %}
+  {% if others.size > 0 %}<h2>Смотрите также</h2><p class="others">{% for b in others %}<a href="{{ b.url | relative_url }}">{{ b.title | escape }}</a>{% endfor %}</p>{% endif %}
+  </div>
+</main>
+{% include footer.html %}
+</body>
+</html>

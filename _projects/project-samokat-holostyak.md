@@ -6,13 +6,12 @@ year: 2019
 role: "Директор съёмочной группы"
 production: "Connected"
 director: "Илья Соловьев"
-video: ""
+video: "https://www.youtube.com/watch?v=E_qhRxSbUT0"
 link: ""
 image: ""
 summary: "Чтобы сварить суп, достаточно кастрюли и курьера."
 story: ""
 photos: []
-order: 120
 unconfirmed: false
 hidden: false
 ---

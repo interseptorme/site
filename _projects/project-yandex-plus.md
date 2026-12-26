@@ -1,0 +1,17 @@
+---
+title: "Плюс ко всему"
+client: "Яндекс Плюс"
+kind: "Реклама"
+year: 2018
+role: "Директор съёмочной группы"
+production: "Connected"
+director: "Артем Голенков"
+video: "https://www.youtube.com/watch?v=IwinV41oHu4"
+link: ""
+image: ""
+summary: "Рекламный ролик подписки Яндекс Плюс."
+story: ""
+photos: []
+unconfirmed: false
+hidden: false
+---

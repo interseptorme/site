@@ -2,17 +2,16 @@
 title: "Дети"
 client: "Самокат"
 kind: "Реклама"
-year: ""
+year: 2020
 role: "Директор съёмочной группы"
 production: "Connected"
 director: "Илья Соловьев"
-video: ""
+video: "https://www.youtube.com/watch?v=0Ueyj7G-V0E"
 link: ""
 image: ""
-summary: ""
+summary: "Поход в магазин с двумя детьми – приключение не для слабонервных. Курьер избавляет от него."
 story: ""
 photos: []
-order: 130
 unconfirmed: false
 hidden: false
 ---

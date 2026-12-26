@@ -12,7 +12,7 @@ content:
       fields: [title, client, kind, year, hidden]
     fields:
       - { name: title, label: Название, type: string, required: true }
-      - { name: client, label: "Клиент, артист или канал", type: string }
+      - { name: client, label: "Клиент, артист или канал", type: string, description: "Если такой есть в разделе «Клиенты», проект сам появится на его странице" }
       - name: kind
         label: Тип
         type: select
@@ -30,8 +30,35 @@ content:
       - { name: image, label: Обложка, type: image, options: { media: projects }, description: "Горизонтальная, до 1 МБ. Для YouTube можно не загружать, возьмётся сама" }
       - { name: story, label: Что было сложного и как решил, type: text, description: "1–2 фразы: люди, смены, локации, сроки" }
       - { name: photos, label: Фото со съёмок проекта, type: image, list: true, options: { media: projects } }
-      - { name: order, label: Порядок, type: number, description: "Меньше число – выше на сайте. Пусто – в самом верху" }
       - { name: unconfirmed, label: Ещё не подтверждено, type: boolean, default: false, description: "Показывает на сайте пометку. Выключите, если проект точно ваш" }
+      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+  - name: order
+    label: Порядок проектов
+    type: file
+    path: _data/order.yml
+    format: yaml
+    fields:
+      - name: projects
+        label: "Перетащите строки: верхняя будет первой на сайте"
+        description: "Новый проект сам встаёт в начало сайта. Чтобы поставить его на другое место, добавьте строку внизу списка, выберите проект и перетащите"
+        type: reference
+        list: true
+        options:
+          collection: projects
+          value: "{path}"
+          label: "{title} – {client}"
+          search: "fields.title,fields.client"
+  - name: clients
+    label: Клиенты
+    type: collection
+    path: _clients
+    filename: "client-{year}{month}{day}{hour}{minute}{second}.md"
+    view:
+      primary: title
+      fields: [title, hidden]
+    fields:
+      - { name: title, label: Название, type: string, required: true, description: "Точно так же, как в проектах. На страницу попадут все проекты, где это название есть в поле «Клиент»" }
+      - { name: about, label: Пара слов о работе с клиентом, type: text, description: "Можно оставить пустым" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
   - name: photos
     label: Со съёмок

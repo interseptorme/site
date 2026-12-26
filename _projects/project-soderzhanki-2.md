@@ -12,7 +12,6 @@ image: ""
 summary: "Промо второго сезона сериала для онлайн-кинотеатра START."
 story: ""
 photos: []
-order: 30
 unconfirmed: false
 hidden: false
 ---

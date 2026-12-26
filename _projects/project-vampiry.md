@@ -12,7 +12,6 @@ image: ""
 summary: "Промо сериала для онлайн-кинотеатра START."
 story: ""
 photos: []
-order: 10
 unconfirmed: false
 hidden: false
 ---

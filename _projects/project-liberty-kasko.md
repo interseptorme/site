@@ -12,7 +12,6 @@ image: ""
 summary: "Ролик интернет-кампании страховой компании."
 story: ""
 photos: []
-order: 80
 unconfirmed: false
 hidden: false
 ---

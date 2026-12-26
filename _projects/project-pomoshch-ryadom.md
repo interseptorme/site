@@ -12,7 +12,6 @@ image: ""
 summary: "Ролик о том, как округлить сумму покупки и отправить разницу на благотворительность."
 story: ""
 photos: []
-order: 20
 unconfirmed: false
 hidden: false
 ---

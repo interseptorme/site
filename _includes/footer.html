@@ -6,4 +6,4 @@
   {% if s.telegram and s.telegram != '' %}<a href="https://t.me/{{ s.telegram | remove: '@' | escape }}">Telegram: @{{ s.telegram | remove: '@' | escape }}</a>{% endif %}</p>
 </div></footer>
 <script>window.EMBED={{ site.embed_video }}</script>
-<script src="{{ '/assets/site.js' | relative_url }}"></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
