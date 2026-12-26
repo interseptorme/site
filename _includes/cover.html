@@ -1,0 +1,9 @@
+{%- comment -%} cover: обложка, page_ok: есть что показать на отдельной странице, c: цвет типа {%- endcomment -%}
+{%- assign q = include.p -%}{%- assign cover = '' -%}{%- assign v = q.video | default: '' -%}
+{%- if q.image and q.image != '' -%}{%- assign cover = q.image | relative_url -%}
+{%- elsif v contains 'watch?v=' -%}{%- assign id = v | split: 'v=' | last | split: '&' | first -%}{%- assign cover = 'https://i.ytimg.com/vi/' | append: id | append: '/hqdefault.jpg' -%}
+{%- elsif v contains 'youtu.be/' -%}{%- assign id = v | split: 'youtu.be/' | last | split: '?' | first -%}{%- assign cover = 'https://i.ytimg.com/vi/' | append: id | append: '/hqdefault.jpg' -%}
+{%- endif -%}
+{%- assign page_ok = false -%}{%- if v != '' or cover != '' -%}{%- assign page_ok = true -%}{%- endif -%}
+{%- if q.story and q.story != '' -%}{%- assign page_ok = true -%}{%- endif -%}{%- if q.photos and q.photos.size > 0 -%}{%- assign page_ok = true -%}{%- endif -%}
+{%- assign c = 'ad' -%}{%- case q.kind -%}{%- when 'Промо' -%}{%- assign c = 'promo' -%}{%- when 'Клип' -%}{%- assign c = 'clip' -%}{%- when 'Кино' -%}{%- assign c = 'film' -%}{%- when 'ТВ' -%}{%- assign c = 'tv' -%}{%- when 'Соцролик' -%}{%- assign c = 'social' -%}{%- when 'Фото' -%}{%- assign c = 'photo' -%}{%- endcase -%}

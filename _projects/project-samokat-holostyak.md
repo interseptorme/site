@@ -2,14 +2,17 @@
 title: "Холостяк"
 client: "Самокат"
 kind: "Реклама"
-year: 
+year: 2019
 role: "Директор съёмочной группы"
 production: "Connected"
+director: "Илья Соловьев"
 video: ""
-link: "https://www.cnnctd.ru/projects/holostyak-samokat"
+link: ""
 image: ""
+summary: "Чтобы сварить суп, достаточно кастрюли и курьера."
 story: ""
-order: 30
-unconfirmed: true
+photos: []
+order: 120
+unconfirmed: false
 hidden: false
 ---

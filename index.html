@@ -13,26 +13,27 @@ layout: null
 <meta name="description" content="{{ s.intro | escape }}">
 <meta property="og:title" content="{{ s.first_name | escape }} {{ s.last_name | escape }}, {{ s.role | downcase | escape }}">
 <meta property="og:description" content="{{ s.intro | escape }}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b63b8'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
+<meta property="og:image" content="{{ '/assets/photos/camera.jpg' | absolute_url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
 <header class="hero">
   <nav><a href="#work">Проекты</a>{% assign n = site.photos | where_exp: "p", "p.hidden != true" %}{% if n.size > 0 or site.placeholders %}<a href="#shots">Со съёмок</a>{% endif %}<a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
   <div class="hero-text">
-    <h1>{{ s.first_name | escape }}<br>{{ s.last_name | escape }}</h1>
+    <h1>{{ s.first_name | escape }} <span>{{ s.last_name | escape }}</span></h1>
     <p class="role">{{ s.role | escape }}</p>
     <p class="intro">{{ s.intro | escape }}</p>
     <a class="btn" href="#contact">Связаться</a>
   </div>
-  <svg class="set" viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <path d="M985 118 60 470h1010z" fill="#4fb0f5" opacity=".42"/><path d="M985 118 380 470h560z" fill="#bfe6ff" opacity=".42"/>
-    <path d="M0 462h1200v58H0z" fill="#04203d"/><ellipse cx="640" cy="466" rx="330" ry="13" fill="#0f4a82"/>
-    <g fill="none" stroke="#04203d" stroke-width="8" stroke-linecap="round"><path d="M1040 130v335M1040 380l-55 85M1040 380l55 85"/><path d="M842 330v40M842 360l-42 105M842 360l42 105M842 360v105" stroke-width="7"/></g>
-    <g fill="#04203d"><path d="m958 84 74-34 44 82-74 38z"/><path d="m948 88 14-8 46 90-12 7z"/><rect x="796" y="286" width="82" height="46" rx="5"/><path d="m796 300-30-14v46l30-14z"/><circle cx="822" cy="272" r="17"/><circle cx="858" cy="272" r="17"/>
+  <svg class="set" viewBox="590 60 610 460" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <path d="M985 118 60 470h1010z" style="fill:var(--beam1)"/><path d="M985 118 380 470h560z" style="fill:var(--beam2)"/>
+    <path d="M-3000 462h6000v58h-6000z" style="fill:var(--ink)"/><ellipse cx="800" cy="466" rx="250" ry="13" style="fill:var(--spot)"/>
+    <g fill="none" style="stroke:var(--ink)" stroke-width="8" stroke-linecap="round"><path d="M1040 130v335M1040 380l-55 85M1040 380l55 85"/><path d="M842 330v40M842 360l-42 105M842 360l42 105M842 360v105" stroke-width="7"/></g>
+    <g style="fill:var(--ink)"><path d="m958 84 74-34 44 82-74 38z"/><path d="m948 88 14-8 46 90-12 7z"/><rect x="796" y="286" width="82" height="46" rx="5"/><path d="m796 300-30-14v46l30-14z"/><circle cx="822" cy="272" r="17"/><circle cx="858" cy="272" r="17"/>
     <circle cx="920" cy="252" r="20"/><path d="M898 282q22-12 46 0l6 84-6 99h-20l-3-82-5 82h-20l-4-99z"/><path d="m900 290-26 20 4 12 32-16z"/>
     <g transform="translate(236)"><circle cx="420" cy="246" r="21"/><path d="M394 278q26-14 52 0l10 84-14 4 2 99h-21l-3-86-5 86h-21l2-99-14-4z"/><path d="m444 284 22 40-32 14-5-11 18-8-14-22z"/></g></g>
-    <path transform="translate(236)" d="m414 322 34-10 9 40-34 9z" fill="#ffd43a"/>
+    <path transform="translate(236)" d="m414 322 34-10 9 40-34 9z" style="fill:var(--accent)"/>
   </svg>
 </header>
 <main>
@@ -41,32 +42,14 @@ layout: null
     <div class="filter" id="filter" role="group" aria-label="Тип проекта" hidden></div></div>
   <div class="board">
   {%- for p in list %}
-    {%- assign c = 'ad' -%}
-    {%- case p.kind -%}{%- when 'Промо' -%}{%- assign c = 'promo' -%}{%- when 'Клип' -%}{%- assign c = 'clip' -%}{%- when 'Кино' -%}{%- assign c = 'film' -%}{%- when 'ТВ' -%}{%- assign c = 'tv' -%}{%- when 'Фото' -%}{%- assign c = 'photo' -%}{%- endcase %}
-    <details class="strip {{ c }}" data-kind="{{ p.kind | escape }}">
-      <summary>
-        <span class="kind">{{ p.kind | escape }}</span>
-        <span class="name">{{ p.title | escape }}</span>
-        <span class="client">{{ p.client | escape }}{% if p.unconfirmed %}<em>на подтверждении</em>{% endif %}</span>
-        <span class="year">{{ p.year }}</span>
-        <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>
-      </summary>
-      <div class="body{% if p.image and p.image != '' or p.video and p.video != '' %} media{% endif %}">
-        {%- if p.video and p.video != '' %}
-        <div class="player" data-video="{{ p.video | escape }}" data-title="{{ p.title | escape }}">{% if p.image and p.image != '' %}<img src="{{ p.image | relative_url }}" alt="Кадр: {{ p.title | escape }}" loading="lazy">{% endif %}<a class="play" href="{{ p.video | escape }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Смотреть видео</a></div>
-        {%- elsif p.image and p.image != '' %}
-        <img src="{{ p.image | relative_url }}" alt="Кадр: {{ p.title | escape }}" loading="lazy">
-        {%- endif %}
-        <div>
-          {%- if p.story and p.story != '' %}<p class="story">{{ p.story | escape }}</p>{% endif %}
-          <dl>
-            {%- if p.role and p.role != '' %}<div><dt>Роль</dt><dd>{{ p.role | escape }}</dd></div>{% endif %}
-            {%- if p.production and p.production != '' %}<div><dt>Продакшн</dt><dd>{{ p.production | escape }}</dd></div>{% endif %}
-          </dl>
-          {%- if p.link and p.link != '' %}<a class="more" href="{{ p.link | escape }}" target="_blank" rel="noopener">Страница проекта</a>{% endif %}
-        </div>
-      </div>
-    </details>
+    {%- include cover.html p=p -%}
+    <{% if page_ok %}a href="{{ p.url | relative_url }}"{% else %}div{% endif %} class="strip {{ c }}" data-kind="{{ p.kind | escape }}">
+      <span class="kind">{{ p.kind | escape }}</span>
+      <span class="name">{{ p.title | escape }}</span>
+      <span class="client">{{ p.client | escape }}{% if p.unconfirmed %}<em>на подтверждении</em>{% endif %}</span>
+      <span class="year">{{ p.year }}</span>
+      {% if page_ok %}<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>{% endif %}
+    </{% if page_ok %}a{% else %}div{% endif %}>
   {%- endfor %}
   </div>
 </section>
@@ -99,13 +82,6 @@ layout: null
   </div>
 </div></section>
 </main>
-<footer id="contact"><div class="wrap">
-  <h2>Нужен директор на съёмку?</h2>
-  {% if s.email and s.email != '' %}<a class="mail" href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a>{% endif %}
-  <p>{% if s.phone and s.phone != '' %}<a href="tel:{{ s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ s.phone | escape }}</a>{% endif %}
-  {% if s.telegram and s.telegram != '' %}<a href="https://t.me/{{ s.telegram | remove: '@' | escape }}">Telegram: @{{ s.telegram | remove: '@' | escape }}</a>{% endif %}</p>
-</div></footer>
-<script>window.EMBED={{ site.embed_video }}</script>
-<script src="{{ '/assets/site.js' | relative_url }}"></script>
+{% include footer.html %}
 </body>
 </html>

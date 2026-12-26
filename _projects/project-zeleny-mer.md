@@ -2,14 +2,17 @@
 title: "Зелёный мэр"
 client: "Кинопоиск"
 kind: "Фото"
-year: 
+year: ""
 role: "Директор съёмочной группы"
 production: "Connected"
+director: ""
 video: ""
-link: "https://www.cnnctd.ru/promo-for-series-films/promo-seriala-zeljonyj-mer-dlya-kinopoisk/"
+link: ""
 image: ""
+summary: "Фотосъёмка для промо сериала."
 story: ""
-order: 40
-unconfirmed: true
+photos: []
+order: 110
+unconfirmed: false
 hidden: false
 ---

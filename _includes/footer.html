@@ -1,0 +1,9 @@
+{%- assign s = site.data.site -%}
+<footer id="contact"><div class="wrap">
+  <h2>Нужен директор на съёмку?</h2>
+  {% if s.email and s.email != '' %}<a class="mail" href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a>{% endif %}
+  <p>{% if s.phone and s.phone != '' %}<a href="tel:{{ s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ s.phone | escape }}</a>{% endif %}
+  {% if s.telegram and s.telegram != '' %}<a href="https://t.me/{{ s.telegram | remove: '@' | escape }}">Telegram: @{{ s.telegram | remove: '@' | escape }}</a>{% endif %}</p>
+</div></footer>
+<script>window.EMBED={{ site.embed_video }}</script>
+<script src="{{ '/assets/site.js' | relative_url }}"></script>

@@ -19,14 +19,17 @@ content:
         required: true
         default: Реклама
         options:
-          values: [Реклама, Промо, Клип, Кино, ТВ, Фото]
+          values: [Реклама, Промо, Клип, Кино, ТВ, Соцролик, Фото]
       - { name: year, label: Год, type: number }
       - { name: role, label: Моя роль, type: string, default: Директор съёмочной группы }
       - { name: production, label: Продакшн, type: string }
+      - { name: director, label: Режиссёр, type: string }
+      - { name: summary, label: О чём проект, type: text, description: "Одна фраза" }
       - { name: video, label: Ссылка на видео, type: string, description: "VK Видео, Rutube, YouTube или Vimeo. Скопируйте адрес страницы с роликом" }
-      - { name: link, label: Ссылка на страницу проекта, type: string, description: "Если есть: статья или сайт продакшна" }
-      - { name: image, label: Кадр, type: image, options: { media: projects }, description: "Горизонтальный, до 1 МБ" }
+      - { name: link, label: Ссылка на статью о проекте, type: string, description: "Если есть" }
+      - { name: image, label: Обложка, type: image, options: { media: projects }, description: "Горизонтальная, до 1 МБ. Для YouTube можно не загружать, возьмётся сама" }
       - { name: story, label: Что было сложного и как решил, type: text, description: "1–2 фразы: люди, смены, локации, сроки" }
+      - { name: photos, label: Фото со съёмок проекта, type: image, list: true, options: { media: projects } }
       - { name: order, label: Порядок, type: number, description: "Меньше число – выше на сайте. Пусто – в самом верху" }
       - { name: unconfirmed, label: Ещё не подтверждено, type: boolean, default: false, description: "Показывает на сайте пометку. Выключите, если проект точно ваш" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }

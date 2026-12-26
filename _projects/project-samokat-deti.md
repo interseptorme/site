@@ -2,14 +2,17 @@
 title: "Дети"
 client: "Самокат"
 kind: "Реклама"
-year: 
+year: ""
 role: "Директор съёмочной группы"
 production: "Connected"
+director: "Илья Соловьев"
 video: ""
-link: "https://www.cnnctd.ru/commercials/samokat-deti-reklama-servisa-dostavki-produktov/"
+link: ""
 image: ""
+summary: ""
 story: ""
-order: 50
-unconfirmed: true
+photos: []
+order: 130
+unconfirmed: false
 hidden: false
 ---

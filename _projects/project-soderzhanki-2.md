@@ -2,14 +2,17 @@
 title: "Содержанки, сезон 2"
 client: "START"
 kind: "Промо"
-year: 
+year: 2020
 role: "Директор съёмочной группы"
 production: "Connected"
-video: ""
-link: "https://www.cnnctd.ru/promo-for-series-films/promo-seriala-soderzhanki-sezon-2-dlya-platformy-start/"
+director: "Саша Мясникова"
+video: "https://www.youtube.com/watch?v=eW1xDogx920"
+link: ""
 image: ""
+summary: "Промо второго сезона сериала для онлайн-кинотеатра START."
 story: ""
-order: 20
-unconfirmed: true
+photos: []
+order: 30
+unconfirmed: false
 hidden: false
 ---

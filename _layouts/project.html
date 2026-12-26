@@ -1,0 +1,57 @@
+{%- assign s = site.data.site -%}{%- include cover.html p=page -%}{%- assign big = cover -%}{%- assign color = c -%}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+{% if page.hidden %}<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}">{% endif %}
+<title>{{ page.title | escape }}, {{ page.client | escape }} – {{ s.first_name | escape }} {{ s.last_name | escape }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{ page.summary | default: page.client | escape }}">
+<meta property="og:title" content="{{ page.title | escape }}, {{ page.client | escape }}">
+<meta property="og:description" content="{{ s.first_name | escape }} {{ s.last_name | escape }}, {{ s.role | downcase | escape }}">
+{% if big != '' %}<meta property="og:image" content="{{ big | absolute_url }}">{% endif %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<main class="case {{ color }}">
+  <div class="case-top"><div class="wrap">
+    <nav><a href="{{ '/' | relative_url }}#work">Все проекты</a><a href="{{ '/' | relative_url }}">{{ s.first_name | escape }} {{ s.last_name | escape }}</a></nav>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="for">{{ page.client | escape }}</p>
+  </div></div>
+  <div class="wrap">
+    {%- if page.video and page.video != '' %}
+    <div class="player" data-video="{{ page.video | escape }}" data-title="{{ page.title | escape }}">{% if big != '' %}<img src="{{ big }}" alt="" onerror="this.remove()">{% endif %}<a class="play" href="{{ page.video | escape }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Смотреть видео</a></div>
+    {%- elsif big != '' %}<img class="still" src="{{ big }}" alt="{{ page.title | escape }}">{% endif %}
+    <div class="case-text">
+      <div>
+        {% if page.summary and page.summary != '' %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+        {% if page.story and page.story != '' %}<h2>Что было сложного</h2><p class="story">{{ page.story | escape | newline_to_br }}</p>{% endif %}
+        <p class="links">{% if page.video and page.video != '' %}<a href="{{ page.video | escape }}" target="_blank" rel="noopener">Видео не открывается? Смотреть в источнике</a>{% endif %}{% if page.link and page.link != '' %}<a href="{{ page.link | escape }}" target="_blank" rel="noopener">Статья о проекте</a>{% endif %}</p>
+      </div>
+      <dl>
+        {% if page.role and page.role != '' %}<div><dt>Моя роль</dt><dd>{{ page.role | escape }}</dd></div>{% endif %}
+        {% if page.director and page.director != '' %}<div><dt>Режиссёр</dt><dd>{{ page.director | escape }}</dd></div>{% endif %}
+        {% if page.production and page.production != '' %}<div><dt>Продакшн</dt><dd>{{ page.production | escape }}</dd></div>{% endif %}
+        <div><dt>Тип</dt><dd>{{ page.kind | escape }}</dd></div>
+        {% if page.year and page.year != '' %}<div><dt>Год</dt><dd>{{ page.year }}</dd></div>{% endif %}
+      </dl>
+    </div>
+    {% if page.photos and page.photos.size > 0 %}<h2>Со съёмок</h2><div class="shotgrid">{% for i in page.photos %}<img src="{{ i | relative_url }}" alt="Со съёмок: {{ page.title | escape }}" loading="lazy">{% endfor %}</div>{% endif %}
+  </div>
+</main>
+{%- assign list = site.projects | where_exp: "p", "p.hidden != true" | sort: "order" -%}
+{%- assign first = nil -%}{%- assign next = nil -%}{%- assign seen = false -%}
+{%- for p in list -%}{%- include cover.html p=p -%}{%- if page_ok -%}
+  {%- if first == nil -%}{%- assign first = p -%}{%- endif -%}
+  {%- if seen and next == nil -%}{%- assign next = p -%}{%- endif -%}
+  {%- if p.url == page.url -%}{%- assign seen = true -%}{%- endif -%}
+{%- endif -%}{%- endfor -%}
+{%- if next == nil -%}{%- assign next = first -%}{%- endif -%}
+{%- if next and next.url != page.url -%}{%- include cover.html p=next %}
+<a class="next {{ c }}" href="{{ next.url | relative_url }}"><span class="wrap"><span>Следующий проект</span><strong>{{ next.title | escape }}</strong></span></a>
+{%- endif %}
+{% include footer.html %}
+</body>
+</html>
