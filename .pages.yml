@@ -9,8 +9,9 @@ content:
     filename: "project-{year}{month}{day}{hour}{minute}{second}.md"
     view:
       primary: title
-      fields: [title, client, kind, year, hidden]
+      fields: [title, favorite, client, kind, year, hidden]
     fields:
+      - { name: favorite, label: "★ Любимый", type: boolean, default: false, description: "Включите, и проект появится крупной карточкой в ленте в начале сайта. Лучше 6–8 таких. Порядок как в разделе «Порядок проектов»" }
       - { name: title, label: Название, type: string, required: true }
       - { name: client, label: "Клиент, артист или канал", type: string, description: "Если такой есть в разделе «Клиенты, каналы, продакшны», проект сам появится на его странице" }
       - name: kind
@@ -43,22 +44,6 @@ content:
         description: "Новый проект сам встаёт в начало сайта. Чтобы поставить его на другое место, добавьте строку внизу списка, выберите проект и перетащите"
         type: reference
         list: true
-        options:
-          collection: projects
-          value: "{path}"
-          label: "{title} – {client}"
-          search: "fields.title,fields.client"
-  - name: favorites
-    label: Любимые проекты
-    type: file
-    path: _data/favorites.yml
-    format: yaml
-    fields:
-      - name: projects
-        label: "Лента крупных карточек"
-        description: "Лента в начале сайта, листается вправо и влево. Лучше 6–8 проектов. Порядок меняется перетаскиванием"
-        type: reference
-        list: { max: 12 }
         options:
           collection: projects
           value: "{path}"

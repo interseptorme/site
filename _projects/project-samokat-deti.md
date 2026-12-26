@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Дети"
 client: "Самокат"
 kind: "Реклама"

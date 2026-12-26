@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Гопник"
 client: "Либерти Страхование"
 kind: "Реклама"

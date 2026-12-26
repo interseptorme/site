@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "День знаний"
 client: "Ролик ко Дню знаний"
 kind: "Реклама"

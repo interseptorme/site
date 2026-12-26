@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Зелёный мэр"
 client: "Кинопоиск"
 kind: "Фото"

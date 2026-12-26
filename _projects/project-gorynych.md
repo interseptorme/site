@@ -1,4 +1,5 @@
 ---
+favorite: true
 title: "Горыныч"
 client: "Полный метр"
 kind: "Кино"

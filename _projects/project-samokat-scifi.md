@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Сайфай"
 client: "Самокат"
 kind: "Реклама"

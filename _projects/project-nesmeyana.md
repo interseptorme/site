@@ -1,4 +1,5 @@
 ---
+favorite: true
 title: "Царевна Несмеяна"
 client: "Полный метр"
 kind: "Кино"

@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Маска"
 client: "СТС"
 kind: "Реклама"

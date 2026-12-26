@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Хорошая девочка"
 client: "Телеканал «Домашний»"
 kind: "ТВ"

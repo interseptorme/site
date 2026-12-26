@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Veet в большом городе"
 client: "Veet"
 kind: "Реклама"

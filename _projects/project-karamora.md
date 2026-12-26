@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Карамора"
 client: "START"
 kind: "Промо"

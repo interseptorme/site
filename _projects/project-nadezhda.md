@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Надежда"
 client: "START"
 kind: "Промо"

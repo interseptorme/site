@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "99 рублей"
 client: "Яндекс Музыка"
 kind: "Реклама"

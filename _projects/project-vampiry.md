@@ -1,4 +1,5 @@
 ---
+favorite: true
 title: "Вампиры средней полосы"
 client: "START"
 kind: "Промо"

@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Первое свидание"
 client: "Яндекс и Philips"
 kind: "Реклама"

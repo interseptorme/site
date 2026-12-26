@@ -1,4 +1,5 @@
 ---
+favorite: true
 title: "Хороший человек"
 client: "START"
 kind: "Промо"

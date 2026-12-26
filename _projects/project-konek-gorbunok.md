@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Конёк-Горбунок"
 client: "Полный метр"
 kind: "Кино"

@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Вместе ехать дешевле"
 client: "BeepCar, Mail.ru Group"
 kind: "Реклама"

@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Кибермошенники"
 client: "Серия роликов"
 kind: "Соцролик"

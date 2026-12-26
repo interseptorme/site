@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Помощь рядом"
 client: "Яндекс Маркет"
 kind: "Реклама"

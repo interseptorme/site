@@ -64,7 +64,23 @@ if (box && kinds.length > 1) {
   }
 }
 if (strips.length) draw();
-// Стрелки лент: фото со съёмок и любимые проекты
+// Лента любимых проектов: на компьютере листается мышкой, взял и потянул
+const cards = document.getElementById('cards');
+if (cards) {
+  let from = null, start = 0, moved = false;
+  cards.addEventListener('dragstart', e => e.preventDefault());
+  cards.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { from = e.clientX; start = cards.scrollLeft; moved = false; } });
+  addEventListener('pointermove', e => {
+    if (from === null) return;
+    const d = e.clientX - from;
+    if (Math.abs(d) > 5) { moved = true; cards.classList.add('drag'); }
+    if (moved) cards.scrollLeft = start - d;
+  });
+  const drop = () => { from = null; cards.classList.remove('drag'); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  cards.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+}
+// Стрелки ленты фото
 for (const nav of document.querySelectorAll('.arrows')) {
   const reel = document.getElementById(nav.dataset.for), [prev, next] = nav.children;
   const go = d => reel.scrollBy({ left: d * reel.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });

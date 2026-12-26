@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Поиск пропавших животных"
 client: "Purina и Яндекс"
 kind: "Реклама"

@@ -29,7 +29,7 @@ layout: null
 <main>
 <section class="work" id="work">
   {%- if favs.size > 0 %}
-  <div class="favs"><div class="wrap head"><h2>Любимые проекты</h2><div class="arrows" data-for="cards"><button type="button" aria-label="Предыдущие проекты"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" aria-label="Следующие проекты"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div><div class="cards" id="cards" tabindex="0" role="region" aria-label="Любимые проекты">
+  <div class="favs"><div class="cards" id="cards" tabindex="0" role="region" aria-label="Любимые проекты">
   {%- for p in favs %}{% include cover.html p=p %}
     <{% if page_ok %}a href="{{ p.url | relative_url }}"{% else %}div{% endif %} class="card {{ c }}"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{% if cover != '' %}<img src="{{ cover }}" alt="" onerror="this.remove()">{% endif %}</span><strong>{{ p.title | escape }}</strong><span>{{ job | escape }}</span></{% if page_ok %}a{% else %}div{% endif %}>
   {%- endfor %}

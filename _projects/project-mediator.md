@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Медиатор"
 client: "START"
 kind: "Промо"

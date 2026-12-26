@@ -1,4 +1,5 @@
 ---
+favorite: true
 title: "Содержанки, сезон 2"
 client: "START"
 kind: "Промо"

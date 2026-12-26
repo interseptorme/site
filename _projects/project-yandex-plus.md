@@ -1,4 +1,5 @@
 ---
+favorite: true
 title: "Плюс ко всему"
 client: "Яндекс Плюс"
 kind: "Реклама"

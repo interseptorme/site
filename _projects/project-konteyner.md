@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Контейнер"
 client: "START"
 kind: "Промо"

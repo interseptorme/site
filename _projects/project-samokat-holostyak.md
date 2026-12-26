@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Холостяк"
 client: "Самокат"
 kind: "Реклама"

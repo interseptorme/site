@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Осенние заставки"
 client: "Телеканал «Домашний»"
 kind: "ТВ"

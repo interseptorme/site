@@ -1,4 +1,5 @@
 ---
+favorite: false
 title: "Фитнес-клуб"
 client: "Яндекс Аудитории"
 kind: "Реклама"
