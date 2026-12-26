@@ -1,0 +1,10 @@
+title: "Алексей Володин, директор съёмочной группы"
+url: "https://volodin.work"
+baseurl: ""
+embed_video: true
+collections:
+  projects:
+    output: false
+  photos:
+    output: false
+exclude: [README.md]
