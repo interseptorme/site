@@ -2,6 +2,7 @@
 title: "Вампиры средней полосы"
 client: "START"
 kind: "Промо"
+what: ""
 year: 2021
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Промо сериала для онлайн-кинотеатра START."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

@@ -2,6 +2,7 @@
 title: "Медиатор"
 client: "START"
 kind: "Промо"
+what: "Фото для постеров сериала"
 year: 2021
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Фотосессия для постеров сериала."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

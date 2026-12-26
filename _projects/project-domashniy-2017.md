@@ -2,6 +2,7 @@
 title: "Осенние заставки"
 client: "Телеканал «Домашний»"
 kind: "ТВ"
+what: "Заставки канала"
 year: 2017
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Серия осенних заставок телеканала. На видео – «Ужин»."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

@@ -1,14 +1,13 @@
 first_name: Алексей
 last_name: Володин
 role: Директор съёмочной группы
-intro: Организую съёмки рекламы, клипов, промо и кино. На съёмках с 2011 года. Москва.
+intro: Организую съёмки рекламы, клипов, промо и кино.
 quote: Знаю, что такое смета, сжатые сроки и работа в команде. Не боюсь сложных задач и нахожу решения в рамках любого бюджета.
 photo: /assets/photos/portrait.jpg
+city: Москва
 email: alex@volodin.work
 phone: "+7 905 723-90-96"
 telegram: interseptorme
-channels: [РенТВ, СТС, Домашний, ТНТ, ТВ-3, Пятница, Start, Okko, More, Иви]
-studios: [KinoSlovo, Park Production, Трехмер, Focus Film, ProFilm, ЯРЧЕ, Hungry Boys, Grape, Фетиш, Бюро «Рабочее название», Connected]
 experience:
   - years: "2016 – сейчас"
     title: Директор съёмочной группы

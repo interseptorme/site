@@ -1,0 +1,3 @@
+{%- comment -%} mine: проекты страницы include.b в порядке сайта. Нужен list из list.html {%- endcomment -%}
+{%- assign mine = "" | split: "" -%}{%- for mp in list -%}{%- if include.b.kind == "Продакшн" -%}{%- assign mt = mp.production -%}{%- else -%}{%- assign mt = mp.client -%}{%- endif -%}
+{%- include match.html t=mt b=include.b -%}{%- if hit -%}{%- assign mine = mine | push: mp -%}{%- endif -%}{%- endfor -%}

@@ -2,6 +2,7 @@
 title: "Помощь рядом"
 client: "Яндекс Маркет"
 kind: "Реклама"
+what: ""
 year: 2021
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Ролик о том, как округлить сумму покупки и отправить разницу на благотворительность."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

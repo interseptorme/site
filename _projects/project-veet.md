@@ -2,6 +2,7 @@
 title: "Veet в большом городе"
 client: "Veet"
 kind: "Реклама"
+what: ""
 year: 2018
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Рекламный ролик бренда."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

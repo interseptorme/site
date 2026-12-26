@@ -2,6 +2,7 @@
 title: "Хорошая девочка"
 client: "Телеканал «Домашний»"
 kind: "ТВ"
+what: "Новогодний ролик канала"
 year: ""
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Новогодний ролик телеканала."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

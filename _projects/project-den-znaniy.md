@@ -2,6 +2,7 @@
 title: "День знаний"
 client: "Ролик ко Дню знаний"
 kind: "Реклама"
+what: ""
 year: 2021
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Как люди учились всю свою историю: от первых ошибок до полёта на Марс."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

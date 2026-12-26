@@ -2,6 +2,7 @@
 title: "Осенние заставки"
 client: "Телеканал «Домашний»"
 kind: "ТВ"
+what: "Заставки канала"
 year: 2022
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: ""
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

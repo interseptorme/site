@@ -2,6 +2,7 @@
 title: "Первое свидание"
 client: "Яндекс и Philips"
 kind: "Реклама"
+what: ""
 year: 2019
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Двое готовятся к первому свиданию, и техника им в этом помогает. Главный ролик серии."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

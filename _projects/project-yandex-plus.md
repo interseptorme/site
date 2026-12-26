@@ -2,6 +2,7 @@
 title: "Плюс ко всему"
 client: "Яндекс Плюс"
 kind: "Реклама"
+what: ""
 year: 2018
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Рекламный ролик подписки Яндекс Плюс."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

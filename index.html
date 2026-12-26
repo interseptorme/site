@@ -19,26 +19,23 @@ layout: null
 </head>
 <body>
 <header class="hero">
-  <nav><a href="#work">Проекты</a>{% assign n = site.photos | where_exp: "p", "p.hidden != true" %}{% if n.size > 0 or site.placeholders %}<a href="#shots">Со съёмок</a>{% endif %}<a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
+  <nav><a href="#work">Проекты</a>{% assign n = site.photos | where_exp: "p", "p.hidden != true" %}{% if n.size > 0 %}<a href="#shots">Со съёмок</a>{% endif %}<a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
   <div class="hero-text">
-    <h1>{{ s.first_name | escape }} <span>{{ s.last_name | escape }}</span></h1>
-    <p class="role">{{ s.role | escape }}</p>
-    <p class="intro">{{ s.intro | escape }}</p>
-    <a class="btn" href="#contact">Связаться</a>
+    <h1>{{ s.first_name | escape }} {{ s.last_name | escape }}</h1>
+    <div><p class="role">{{ s.role | escape }}</p>
+    <p class="intro">{{ s.intro | escape }}</p></div>
   </div>
-  <svg class="set" viewBox="590 60 610 460" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-    <path d="M985 118 60 470h1010z" style="fill:var(--beam1)"/><path d="M985 118 380 470h560z" style="fill:var(--beam2)"/>
-    <path d="M-3000 462h6000v58h-6000z" style="fill:var(--ink)"/><ellipse cx="800" cy="466" rx="250" ry="13" style="fill:var(--spot)"/>
-    <g fill="none" style="stroke:var(--ink)" stroke-width="8" stroke-linecap="round"><path d="M1040 130v335M1040 380l-55 85M1040 380l55 85"/><path d="M842 330v40M842 360l-42 105M842 360l42 105M842 360v105" stroke-width="7"/></g>
-    <g style="fill:var(--ink)"><path d="m958 84 74-34 44 82-74 38z"/><path d="m948 88 14-8 46 90-12 7z"/><rect x="796" y="286" width="82" height="46" rx="5"/><path d="m796 300-30-14v46l30-14z"/><circle cx="822" cy="272" r="17"/><circle cx="858" cy="272" r="17"/>
-    <circle cx="920" cy="252" r="20"/><path d="M898 282q22-12 46 0l6 84-6 99h-20l-3-82-5 82h-20l-4-99z"/><path d="m900 290-26 20 4 12 32-16z"/>
-    <g transform="translate(236)"><circle cx="420" cy="246" r="21"/><path d="M394 278q26-14 52 0l10 84-14 4 2 99h-21l-3-86-5 86h-21l2-99-14-4z"/><path d="m444 284 22 40-32 14-5-11 18-8-14-22z"/></g></g>
-    <path transform="translate(236)" d="m414 322 34-10 9 40-34 9z" style="fill:var(--accent)"/>
-  </svg>
 </header>
 <main>
 <section class="work" id="work">
-  <div class="wrap head"><h2>Проекты</h2>
+  {%- if favs.size > 0 %}
+  <div class="favs"><div class="wrap head"><h2>Любимые проекты</h2><div class="arrows" data-for="cards"><button type="button" aria-label="Предыдущие проекты"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" aria-label="Следующие проекты"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div><div class="cards" id="cards" tabindex="0" role="region" aria-label="Любимые проекты">
+  {%- for p in favs %}{% include cover.html p=p %}
+    <{% if page_ok %}a href="{{ p.url | relative_url }}"{% else %}div{% endif %} class="card {{ c }}"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{% if cover != '' %}<img src="{{ cover }}" alt="" onerror="this.remove()">{% endif %}</span><strong>{{ p.title | escape }}</strong><span>{{ job | escape }}</span></{% if page_ok %}a{% else %}div{% endif %}>
+  {%- endfor %}
+  </div></div>
+  {%- endif %}
+  <div class="wrap head"><h2>Все проекты</h2>
     <div class="filter" id="filter" role="group" aria-label="Тип проекта" hidden></div></div>
   <div class="board">
   {%- for p in list %}
@@ -47,21 +44,8 @@ layout: null
   </div>
   <div class="wrap"><button type="button" class="all" id="all" hidden></button></div>
 </section>
-{%- assign shots = site.photos | where_exp: "p", "p.hidden != true" | sort: "order" %}
-{%- if shots.size > 0 or site.placeholders %}
-<section class="shots" id="shots">
-  <div class="wrap head"><h2>Со съёмок</h2>
-    <div class="arrows"><button type="button" id="prev" aria-label="Предыдущие фото"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="next" aria-label="Следующие фото"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
-  <div class="reel" id="reel" tabindex="0" role="region" aria-label="Фото со съёмок">
-    {%- for p in shots %}
-    <figure><img src="{{ p.image | relative_url }}" alt="{{ p.caption | escape }}"><figcaption>{{ p.caption | escape }}</figcaption></figure>
-    {%- endfor %}
-    {%- for t in site.placeholders %}
-    <figure><div class="empty">Место для фото</div><figcaption>{{ t }}</figcaption></figure>
-    {%- endfor %}
-  </div>
-</section>
-{%- endif %}
+{%- assign shots = site.photos | where_exp: "p", "p.hidden != true" | where_exp: "p", "p.on_main != false" | sort: "order" %}
+{% if shots.size > 0 %}{% include reel.html shots=shots links=true %}{% endif %}
 <section class="about" id="about"><div class="wrap">
   <div class="hello">
     <blockquote>{{ s.quote | escape }}</blockquote>
@@ -70,8 +54,8 @@ layout: null
   <div class="cols">
     <div><h2>Опыт</h2><ol>{% for e in s.experience %}<li><span>{{ e.years | escape }}</span><div><h3>{{ e.title | escape }}</h3><p>{{ e.text | escape }}</p></div></li>{% endfor %}</ol></div>
     <div class="side"><h2>С кем работал</h2>
-      <h3>Каналы и платформы</h3><p>{{ s.channels | join: ', ' | escape }}</p>
-      <h3>Продакшны</h3><p>{{ s.studios | join: ', ' | escape }}</p>
+      <h3>Каналы и платформы</h3>{% include partners.html kind="Канал или платформа" %}
+      <h3>Продакшны</h3>{% include partners.html kind="Продакшн" %}
       <h3>Ещё пригодится</h3><ul>{% for x in s.extras %}<li>{{ x | escape }}</li>{% endfor %}</ul></div>
   </div>
 </div></section>

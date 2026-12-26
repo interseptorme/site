@@ -1,8 +1,8 @@
-{%- assign sp = include.p -%}{%- include cover.html p=sp -%}{%- include client.html p=sp -%}
+{%- assign sp = include.p -%}{%- include cover.html p=sp -%}{%- include client.html t=sp.client -%}
 <div class="strip {{ c }}" data-kind="{{ sp.kind | escape }}">
-  <span class="kind">{{ sp.kind | escape }}</span>
+  <span class="kind">{{ what | escape }}</span>
   {% if page_ok %}<a class="name" href="{{ sp.url | relative_url }}">{{ sp.title | escape }}</a>{% else %}<span class="name">{{ sp.title | escape }}</span>{% endif %}
   <span class="client">{% if include.mini and sp.client == page.title %}{% elsif brand and include.mini != true %}<a href="{{ brand.url | relative_url }}">{{ sp.client | escape }}</a>{% else %}{{ sp.client | escape }}{% endif %}{% if sp.unconfirmed %}<em>на подтверждении</em>{% endif %}</span>
-  {% if thumb != '' %}<span class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><img src="{{ thumb }}" alt="" loading="lazy" onerror="this.remove()"></span>{% endif %}
+  {% if thumb != '' %}{% if sp.video and sp.video != '' %}<a class="thumb play-here" href="{{ sp.video | escape }}" target="_blank" rel="noopener" data-title="{{ sp.title | escape }}" data-page="{{ sp.url | relative_url }}" aria-label="Смотреть видео: {{ sp.title | escape }}">{% else %}<span class="thumb">{% endif %}<img src="{{ thumb }}" alt="" loading="lazy" onerror="this.remove()">{% if sp.video and sp.video != '' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></a>{% else %}</span>{% endif %}{% endif %}
   {% if page_ok %}<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>{% endif %}
 </div>

@@ -2,6 +2,7 @@
 title: "Сайфай"
 client: "Самокат"
 kind: "Реклама"
+what: ""
 year: 2020
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Пока герои отбиваются от инопланетной жабы, продукты уже везёт курьер."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

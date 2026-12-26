@@ -2,6 +2,7 @@
 title: "Вместе ехать дешевле"
 client: "BeepCar, Mail.ru Group"
 kind: "Реклама"
+what: ""
 year: 2017
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: "https://adindex.ru/news/creative/2017/03/21/158709.phtml"
 image: ""
 summary: "Одна и та же дорога дважды: в одиночку и с попутчиками, которые делят расходы. Рекламный ролик сервиса для ТВ."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

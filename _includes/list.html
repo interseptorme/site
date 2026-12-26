@@ -1,6 +1,8 @@
 {%- comment -%} list: проекты в порядке из _data/order.yml; новые, которых там ещё нет, идут первыми {%- endcomment -%}
 {%- assign ord = site.data.order.projects | uniq -%}
 {%- assign shown = site.projects | where_exp: "p", "p.hidden != true" | sort: "path" | reverse -%}
-{%- assign list = "" | split: "" -%}
+{%- assign list = "" | split: "" -%}{%- assign favs = "" | split: "" -%}
+{%- assign fo = site.data.favorites.projects | uniq -%}
+{%- for o in fo -%}{%- for p in shown -%}{%- if p.path == o -%}{%- assign favs = favs | push: p -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
 {%- for p in shown -%}{%- unless ord contains p.path -%}{%- assign list = list | push: p -%}{%- endunless -%}{%- endfor -%}
 {%- for o in ord -%}{%- for p in shown -%}{%- if p.path == o -%}{%- assign list = list | push: p -%}{%- endif -%}{%- endfor -%}{%- endfor -%}

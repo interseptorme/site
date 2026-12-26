@@ -2,6 +2,7 @@
 title: "Маска"
 client: "СТС"
 kind: "Реклама"
+what: "Реклама шоу"
 year: 2022
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Рекламные ролики шоу «Маска»."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

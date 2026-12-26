@@ -1,7 +1,8 @@
 ---
-title: "Содержанки, сезон 2"
+title: "Содержанки, сезон 2"
 client: "START"
 kind: "Промо"
+what: ""
 year: 2020
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Промо второго сезона сериала для онлайн-кинотеатра START."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

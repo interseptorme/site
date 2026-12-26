@@ -12,7 +12,7 @@ content:
       fields: [title, client, kind, year, hidden]
     fields:
       - { name: title, label: Название, type: string, required: true }
-      - { name: client, label: "Клиент, артист или канал", type: string, description: "Если такой есть в разделе «Клиенты», проект сам появится на его странице" }
+      - { name: client, label: "Клиент, артист или канал", type: string, description: "Если такой есть в разделе «Клиенты, каналы, продакшны», проект сам появится на его странице" }
       - name: kind
         label: Тип
         type: select
@@ -20,16 +20,16 @@ content:
         default: Реклама
         options:
           values: [Реклама, Промо, Клип, Кино, ТВ, Соцролик, Фото]
+      - { name: what, label: Что именно снимали, type: string, description: "Например: Промо сериала, Заставки канала, Фото для постеров. Если пусто, подставится по типу" }
       - { name: year, label: Год, type: number }
       - { name: role, label: Моя роль, type: string, default: Директор съёмочной группы }
-      - { name: production, label: Продакшн, type: string }
+      - { name: production, label: Продакшн, type: string, description: "Несколько пишите через запятую" }
       - { name: director, label: Режиссёр, type: string }
       - { name: summary, label: О чём проект, type: text, description: "Одна фраза" }
       - { name: video, label: Ссылка на видео, type: string, description: "VK Видео, Rutube, YouTube или Vimeo. Скопируйте адрес страницы с роликом" }
       - { name: link, label: Ссылка на статью о проекте, type: string, description: "Если есть" }
       - { name: image, label: Обложка, type: image, options: { media: projects }, description: "Горизонтальная, до 1 МБ. Для YouTube можно не загружать, возьмётся сама" }
       - { name: story, label: Что было сложного и как решил, type: text, description: "1–2 фразы: люди, смены, локации, сроки" }
-      - { name: photos, label: Фото со съёмок проекта, type: image, list: true, options: { media: projects } }
       - { name: unconfirmed, label: Ещё не подтверждено, type: boolean, default: false, description: "Показывает на сайте пометку. Выключите, если проект точно ваш" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
   - name: order
@@ -48,17 +48,42 @@ content:
           value: "{path}"
           label: "{title} – {client}"
           search: "fields.title,fields.client"
+  - name: favorites
+    label: Любимые проекты
+    type: file
+    path: _data/favorites.yml
+    format: yaml
+    fields:
+      - name: projects
+        label: "Лента крупных карточек"
+        description: "Лента в начале сайта, листается вправо и влево. Лучше 6–8 проектов. Порядок меняется перетаскиванием"
+        type: reference
+        list: { max: 12 }
+        options:
+          collection: projects
+          value: "{path}"
+          label: "{title} – {client}"
+          search: "fields.title,fields.client"
   - name: clients
-    label: Клиенты
+    label: "Клиенты, каналы, продакшны"
     type: collection
     path: _clients
     filename: "client-{year}{month}{day}{hour}{minute}{second}.md"
     view:
       primary: title
-      fields: [title, hidden]
+      fields: [title, kind, hidden]
     fields:
-      - { name: title, label: Название, type: string, required: true, description: "Точно так же, как в проектах. На страницу попадут все проекты, где это название есть в поле «Клиент»" }
-      - { name: about, label: Пара слов о работе с клиентом, type: text, description: "Можно оставить пустым" }
+      - { name: title, label: Название, type: string, required: true, description: "Все проекты с этим названием сами попадут на страницу" }
+      - name: kind
+        label: Что это
+        type: select
+        required: true
+        default: Клиент
+        description: "Каналы и продакшны показываются в разделе «С кем работал». Продакшн ищется в поле «Продакшн» проекта, остальное в поле «Клиент»"
+        options:
+          values: [Клиент, Канал или платформа, Продакшн]
+      - { name: about, label: Текст на странице, type: text, description: "Что вместе делали, как работалось. Особенно нужен там, где проектов пока нет" }
+      - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую. Можно оставить пустым" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
   - name: photos
     label: Со съёмок
@@ -67,10 +92,20 @@ content:
     filename: "photo-{year}{month}{day}{hour}{minute}{second}.md"
     view:
       primary: caption
-      fields: [caption, image, order, hidden]
+      fields: [caption, image, project, order, hidden]
     fields:
       - { name: image, label: Фото, type: image, required: true, options: { media: photos }, description: "До 1 МБ. Проверьте, что люди в кадре не против" }
       - { name: caption, label: Подпись, type: string, required: true }
+      - name: project
+        label: С какого проекта
+        type: reference
+        description: "Выберите проект, и фото появится внизу его страницы. Можно оставить пустым"
+        options:
+          collection: projects
+          value: "{path}"
+          label: "{title} – {client}"
+          search: "fields.title,fields.client"
+      - { name: on_main, label: Показывать в ленте на главной, type: boolean, default: true, description: "Выключите, если фото нужно только на странице проекта" }
       - { name: order, label: Порядок, type: number, description: "Меньше число – левее. Пусто – в самом начале" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
   - name: site
@@ -85,11 +120,10 @@ content:
       - { name: intro, label: Коротко о себе, type: text }
       - { name: quote, label: Цитата, type: text }
       - { name: photo, label: Мой портрет, type: image, options: { media: photos } }
+      - { name: city, label: Город, type: string }
       - { name: email, label: Почта, type: string }
       - { name: phone, label: Телефон, type: string, description: "Будет виден всем. Можно оставить пустым" }
       - { name: telegram, label: Telegram, type: string, description: "Только имя, без @" }
-      - { name: channels, label: Каналы и платформы, type: string, list: true }
-      - { name: studios, label: Продакшны, type: string, list: true }
       - name: experience
         label: Опыт
         type: object

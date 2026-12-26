@@ -2,6 +2,7 @@
 title: "Кибермошенники"
 client: "Серия роликов"
 kind: "Соцролик"
+what: "Социальные ролики"
 year: 2021
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Серия роликов о том, как телефонные и сетевые мошенники выманивают деньги. На видео – трейлер."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

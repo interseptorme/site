@@ -2,6 +2,7 @@
 title: "Как не просчитаться"
 client: "КАСКО, Либерти Страхование"
 kind: "Реклама"
+what: ""
 year: 2016
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: "http://www.advertology.ru/article138539.htm"
 image: ""
 summary: "Ролик интернет-кампании страховой компании."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

@@ -2,6 +2,7 @@
 title: "Дети"
 client: "Самокат"
 kind: "Реклама"
+what: ""
 year: 2020
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Поход в магазин с двумя детьми – приключение не для слабонервных. Курьер избавляет от него."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

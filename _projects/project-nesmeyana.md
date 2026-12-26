@@ -2,6 +2,7 @@
 title: "Царевна Несмеяна"
 client: "Полный метр"
 kind: "Кино"
+what: ""
 year: 2026
 role: "Директор съёмочной группы"
 production: "Наше кино"
@@ -11,8 +12,6 @@ link: ""
 image: ""
 summary: "Москвич попадает в Тридевятое царство. Вернуться домой он сможет, только если рассмешит царевну."
 story: ""
-photos:
-  - /assets/projects/nesmeyana-golfcar.jpg
 unconfirmed: false
 hidden: false
 ---

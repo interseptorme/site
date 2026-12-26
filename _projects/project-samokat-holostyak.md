@@ -2,6 +2,7 @@
 title: "Холостяк"
 client: "Самокат"
 kind: "Реклама"
+what: ""
 year: 2019
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Чтобы сварить суп, достаточно кастрюли и курьера."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

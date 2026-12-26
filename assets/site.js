@@ -18,11 +18,38 @@ for (const p of document.querySelectorAll('.player')) {
     p.replaceChildren(f);
   });
 }
+// Плеер прямо в списке: открывается под строкой по нажатию на картинку
+let shown;
+const shut = () => { if (!shown) return; shown.box.remove(); shown.t.setAttribute('aria-expanded', 'false'); shown = null; };
+for (const t of document.querySelectorAll('.play-here')) {
+  const src = embedUrl(t.getAttribute('href'));
+  if (!src) continue;                             // неизвестный сайт: ссылка откроется в новой вкладке
+  t.setAttribute('role', 'button'); t.setAttribute('aria-expanded', 'false');
+  t.onclick = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const again = shown?.t === t; shut(); if (again) return;
+    const el = (tag, props) => Object.assign(document.createElement(tag), props);
+    const box = el('div', { className: 'screen' }), inner = el('div', {}), bar = el('p', {});
+    inner.append(self.EMBED
+      ? el('iframe', { src, title: t.dataset.title, allow: 'autoplay; fullscreen; encrypted-media', allowFullscreen: true })
+      : el('a', { className: 'stub', href: t.href, target: '_blank', rel: 'noopener', textContent: 'Здесь откроется плеер. В макете он не грузится, посмотреть ролик в источнике' }));
+    const x = el('button', { type: 'button', textContent: 'Закрыть' });
+    x.onclick = () => { shut(); t.focus(); };
+    bar.append(el('a', { href: t.dataset.page, textContent: 'О проекте' }), x);
+    inner.append(bar); box.append(inner);
+    t.closest('.strip').after(box); t.setAttribute('aria-expanded', 'true'); shown = { t, box };
+    box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  };
+  t.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); t.click(); } };
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { const t = shown.t; shut(); t.focus(); } });
 const strips = [...document.querySelectorAll('.strip')], box = document.getElementById('filter'), all = document.getElementById('all');
 const FIRST = 12;                                  // сколько проектов видно сразу
 const kinds = [...new Set(strips.map(s => s.dataset.kind))];
 let kind = 'Все', open = strips.length <= FIRST + 2;
 const draw = () => {
+  shut();
   strips.forEach((s, i) => s.hidden = kind === 'Все' ? !open && i >= FIRST : s.dataset.kind !== kind);
   if (all) { all.hidden = open || kind !== 'Все'; all.textContent = `Показать все проекты: ${strips.length}`; }
 };
@@ -37,10 +64,15 @@ if (box && kinds.length > 1) {
   }
 }
 if (strips.length) draw();
-const reel = document.getElementById('reel');
-if (reel) {
+// Стрелки лент: фото со съёмок и любимые проекты
+for (const nav of document.querySelectorAll('.arrows')) {
+  const reel = document.getElementById(nav.dataset.for), [prev, next] = nav.children;
   const go = d => reel.scrollBy({ left: d * reel.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-  document.getElementById('prev').onclick = () => go(-1);
-  document.getElementById('next').onclick = () => go(1);
+  prev.onclick = () => go(-1); next.onclick = () => go(1);
+  const mark = () => {
+    nav.hidden = reel.scrollWidth <= reel.clientWidth + 2;
+    prev.disabled = reel.scrollLeft < 4; next.disabled = reel.scrollLeft + reel.clientWidth > reel.scrollWidth - 4;
+  };
+  reel.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', mark); mark();
 }
 }

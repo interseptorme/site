@@ -1,6 +1,8 @@
 ---
 image: /assets/photos/golfcar.jpg
-caption: "«Царевна Несмеяна»: трансфер на площадку подан"
+caption: "Трансфер на площадку подан"
+project: "_projects/project-nesmeyana.md"
+on_main: true
 order: 15
 hidden: false
 ---

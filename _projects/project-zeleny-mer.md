@@ -2,6 +2,7 @@
 title: "Зелёный мэр"
 client: "Кинопоиск"
 kind: "Фото"
+what: "Фото для промо сериала"
 year: 2021
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Фотосъёмка для промо сериала."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

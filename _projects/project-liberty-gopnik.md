@@ -2,6 +2,7 @@
 title: "Гопник"
 client: "Либерти Страхование"
 kind: "Реклама"
+what: ""
 year: 2016
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Рекламный ролик страховой компании."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

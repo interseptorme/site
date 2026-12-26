@@ -2,6 +2,7 @@
 title: "Владивосток-2000"
 client: "Банк России"
 kind: "Реклама"
+what: ""
 year: 2017
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: "https://www.sostav.ru/publication/red-keds-sdelali-vladivostok-2000-ofits
 image: ""
 summary: "Музыкальный ролик к выпуску новых банкнот на песню группы «Мумий Тролль»."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

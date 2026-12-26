@@ -2,6 +2,7 @@
 title: "Хороший человек"
 client: "START"
 kind: "Промо"
+what: ""
 year: 2020
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Промокампания сериала для онлайн-кинотеатра START."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---

@@ -2,6 +2,7 @@
 title: "Поиск пропавших животных"
 client: "Purina и Яндекс"
 kind: "Реклама"
+what: ""
 year: 2019
 role: "Директор съёмочной группы"
 production: "Connected"
@@ -11,7 +12,6 @@ link: ""
 image: ""
 summary: "Реклама сервиса, который помогает вернуть потерявшихся питомцев домой."
 story: ""
-photos: []
 unconfirmed: false
 hidden: false
 ---
