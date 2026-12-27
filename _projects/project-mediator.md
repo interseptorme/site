@@ -1,18 +1,14 @@
 ---
 favorite: false
-title: "Медиатор"
-client: "START"
-kind: "Промо"
-what: "Фото для постеров сериала"
+title: Медиатор
+client: START
+kind: Фото
+what: Фото для постеров сериала
 year: 2021
-role: "Директор съёмочной группы"
-production: "Connected"
-director: ""
-video: ""
-link: ""
-image: ""
-summary: "Фотосессия для постеров сериала."
-story: ""
-unconfirmed: false
+role: Директор съёмочной группы
+production: Connected
+summary: Фотосессия для постеров сериала.
+image: /assets/projects/1920x.webp
+unconfirmed: true
 hidden: false
 ---
