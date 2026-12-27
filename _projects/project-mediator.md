@@ -8,6 +8,7 @@ year: 2021
 role: Директор съёмочной группы
 production: Connected
 summary: Фотосессия для постеров сериала.
+link: https://www.instagram.com/p/CR0qOZpLYKA/
 image: /assets/projects/1920x.webp
 unconfirmed: true
 hidden: false
