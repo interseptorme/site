@@ -149,6 +149,7 @@ content:
       - { name: quote, label: Цитата, type: text }
       - { name: about, label: Чем занимаюсь, type: text, description: "2–3 фразы под цитатой. Их читают и поисковики, поэтому пишите должность, город и что снимаете" }
       - { name: photo, label: Мой портрет, type: image, options: { media: photos } }
+      - { name: photo_a4, label: Портрет для резюме A4, type: image, options: { media: photos }, description: "Вырезанный, на прозрачном фоне. Если убрать, в A4 встанет обычный портрет" }
       - { name: city, label: Город, type: string }
       - { name: email, label: Почта, type: string }
       - { name: phone, label: Телефон, type: string, description: "Будет виден всем. Можно оставить пустым" }
