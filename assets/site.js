@@ -152,7 +152,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest?.('a'); if (!a || !self.ym) return;
   const h = a.getAttribute('href') || '', go = (name, more) => self.ym(self.METRIKA, 'reachGoal', name, more);
   if (h.startsWith('tel:')) go('phone'); else if (h.startsWith('mailto:')) go('mail'); else if (h.startsWith('https://t.me/')) go('telegram');
-  else if (a.matches('.order-open')) go('form'); else if (a.matches('.play-here')) go('video', { video: a.dataset.title }); else if (a.matches('.play')) go('video', { video: a.closest('.player')?.dataset.title });
+  else if (a.matches('.cv-get a')) go('resume', { format: a.textContent }); else if (a.matches('.order-open')) go('form'); else if (a.matches('.play-here')) go('video', { video: a.dataset.title }); else if (a.matches('.play')) go('video', { video: a.closest('.player')?.dataset.title });
 }, true);
 // Яндекс Метрика: работает сразу, отключается на странице «Данные посетителей»
 if (self.METRIKA) {

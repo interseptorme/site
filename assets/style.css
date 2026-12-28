@@ -116,3 +116,5 @@ ol li{grid-template-columns:minmax(0,1fr);gap:2px}
 .hello{grid-template-columns:minmax(0,1fr)}.hello img{order:-1}.hero nav{gap:clamp(10px,4.6vw,24px);font-size:clamp(15px,4.3vw,18px);white-space:nowrap}}
 @media(max-width:480px){.client{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.cv-get{margin-top:20px;font-weight:600;display:flex;flex-wrap:wrap;gap:0 22px;align-items:baseline}.cv-get a{padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.cv-get a:hover,.cv-get a:focus-visible{text-decoration-thickness:4px}
