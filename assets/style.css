@@ -83,7 +83,7 @@ dl{align-self:start}dl div{display:grid;grid-template-columns:112px minmax(0,1fr
 .partners{display:flex;flex-wrap:wrap;gap:8px}.partners a{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--ink);text-decoration:none;font-weight:600;padding:0 14px}.partners a:hover{background:var(--ink);color:#fff}
 .partners b{align-self:stretch;display:grid;place-items:center;min-width:38px;padding:0 8px;margin:0 -14px 0 12px;background:var(--accent);color:var(--ink)}.partners a[aria-current]{background:var(--ink);color:#fff}
 .tags{display:flex;flex-wrap:wrap;gap:8px 10px}.tags a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 36px;background:var(--accent);color:var(--ink);text-decoration:none;font-weight:700;clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);-webkit-mask:radial-gradient(circle 5px at 21px 50%,#0000 92%,#000);mask:radial-gradient(circle 5px at 21px 50%,#0000 92%,#000)}
-.tags b{font-weight:600;opacity:.8}.tags a:hover,.tags a:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;outline:0}.tags a[aria-current]{background:var(--main);color:#fff}.by-tag{display:flex;align-items:center;gap:10px 18px;margin-bottom:20px}.by-tag h3{flex:none;color:#fff}
+.tags b{font-weight:600;opacity:.8}.tags a:hover,.tags a:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;outline:0}.tags a[aria-current]{background:var(--main);color:#fff}
 .next{display:block;background:var(--c);text-decoration:none;padding:clamp(24px,3vw,40px) 0}.next .wrap{display:block}.next span span{font-weight:600}
 .next strong{display:block;font:800 clamp(44px,7vw,96px)/.95 SX,Impact,sans-serif;margin-top:4px}.next:hover strong{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px}
 .all{display:block;margin:28px auto 0;min-height:52px;padding:0 30px;font:700 18px SS,Arial,sans-serif;color:var(--ink);background:var(--accent);border:0;cursor:pointer}.all:hover{background:#fff}.all[hidden]{display:none}
@@ -93,7 +93,7 @@ blockquote{font:800 clamp(38px,5.6vw,76px)/1 SX,Impact,sans-serif;color:var(--ma
 .cols h2{font-size:clamp(38px,4vw,52px);margin-bottom:20px}
 ol{list-style:none}ol li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;padding:18px 0;border-top:2px solid var(--ink)}
 ol span{font-weight:600}h3{font-size:20px;line-height:1.25;font-weight:700}ol p{margin-top:6px}
-.side h3{margin:26px 0 10px}.side ul{padding-left:1.1em}
+.side h3{margin:26px 0 10px}.extra{border-top:2px solid var(--ink);padding-top:18px}.extra ul{padding-left:1.1em;margin-top:8px}
 
 .ask{position:fixed;z-index:9;right:16px;bottom:16px;left:16px;max-width:560px;margin-left:auto;display:flex;flex-wrap:wrap;gap:10px;background:#fff;color:var(--ink);border:3px solid var(--ink);padding:16px 18px}.ask p{flex:1 1 100%;margin:0;font-size:16px;line-height:1.4}.ask button{flex:1;min-height:44px;background:#fff;color:var(--ink);border:2px solid var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer}.ask button:hover{background:var(--ink);color:#fff}
 .case .policy h1{margin-bottom:24px}.case .policy .all{display:block;margin:0 0 20px}.policy p{max-width:40em}.policy h2{margin-top:32px}footer p.legal{font-size:16px;font-weight:400}
@@ -102,7 +102,7 @@ footer{background:var(--main);color:#fff;padding:clamp(56px,8vw,110px) 0}
 footer p{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-weight:600;font-size:20px}footer p a{padding:8px 0;text-underline-offset:4px}
 
 @media(max-width:760px){
-.by-tag{display:block;margin-bottom:14px}.by-tag .tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--gut));padding-right:var(--gut)}.by-tag .tags::-webkit-scrollbar{display:none}.by-tag .tags a{flex:none}.by-tag h3{margin-bottom:8px}
+
 .hero nav{padding-block:6px}h1{font-size:min(13.4vw,72px)}
 .work{padding-top:16px}.favs{margin-bottom:20px}.cards{gap:8px;scrollbar-width:none}.card{padding-bottom:12px}.card strong{font-size:25px;margin:10px 10px 6px}.card>span:last-child{margin-inline:10px;font-size:15px}.pic svg{width:30px}.head{gap:12px;margin-bottom:14px}.filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filter button{flex:none;min-height:44px;padding:0 15px}.name{font-size:27px}.client em{display:inline;margin-left:10px}
 .strip{background:var(--row,var(--main));grid-template-columns:minmax(0,1fr) 112px;gap:1px 14px;padding-block:10px;min-height:0}

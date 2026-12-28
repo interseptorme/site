@@ -34,7 +34,6 @@ layout: null
   {%- endif %}
   <div class="wrap head"><h2>Все проекты</h2>
     <div class="filter" id="filter" role="group" aria-label="Тип проекта" hidden></div></div>
-  {% include tags.html %}{% if cloud != "" %}<div class="wrap by-tag"><h3>За кадром</h3><p class="tags">{{ cloud }}</p></div>{% endif %}
   <div class="board">
   {%- for p in list %}
   {% include strip.html p=p %}
@@ -50,11 +49,12 @@ layout: null
     {% if s.photo and s.photo != '' %}<img src="{{ s.photo | relative_url }}" alt="{{ s.first_name | escape }} {{ s.last_name | escape }}">{% endif %}
   </div>
   <div class="cols">
-    <div><h2>Опыт</h2><ol>{% for e in s.experience %}<li><span>{{ e.years | escape }}</span><div><h3>{{ e.title | escape }}</h3><p>{{ e.text | escape }}</p></div></li>{% endfor %}</ol></div>
+    <div><h2>Опыт</h2><ol>{% for e in s.experience %}<li><span>{{ e.years | escape }}</span><div><h3>{{ e.title | escape }}</h3><p>{{ e.text | escape }}</p></div></li>{% endfor %}</ol>
+      {% if s.extras.size > 0 %}<div class="extra"><h3>Ещё пригодится</h3><ul>{% for x in s.extras %}<li>{{ x | escape }}</li>{% endfor %}</ul></div>{% endif %}</div>
     <div class="side"><h2>С кем работал</h2>
       <h3>Каналы и платформы</h3>{% include partners.html kind="Канал или платформа" %}
       <h3>Продакшны</h3>{% include partners.html kind="Продакшн" %}
-      <h3>Ещё пригодится</h3><ul>{% for x in s.extras %}<li>{{ x | escape }}</li>{% endfor %}</ul></div>
+      {% include tags.html %}{% if cloud != "" %}<h3>За кадром</h3><p class="tags">{{ cloud }}</p>{% endif %}</div>
   </div>
 </div></section>
 </main>
