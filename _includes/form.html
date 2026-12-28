@@ -1,0 +1,3 @@
+{%- comment -%} form: адрес формы заявки; понимает ссылку и код iframe, только Яндекс Формы {%- endcomment -%}
+{%- assign form = site.data.site.form | default: "" | strip -%}{%- if form contains 'src="' -%}{%- assign fp = form | split: 'src="' -%}{%- for one in fp -%}{%- if one contains 'forms.yandex' and one contains '?' or one contains '/u/' -%}{%- assign form = one | split: '"' | first -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- assign form = form | split: "?" | first | default: "" -%}{%- assign host = form | slice: 0, 21 -%}{%- if host != "https://forms.yandex." -%}{%- assign form = "" -%}{%- endif -%}

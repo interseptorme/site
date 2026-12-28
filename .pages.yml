@@ -153,6 +153,7 @@ content:
       - { name: email, label: Почта, type: string }
       - { name: phone, label: Телефон, type: string, description: "Будет виден всем. Можно оставить пустым" }
       - { name: telegram, label: Telegram, type: string, description: "Только имя, без @" }
+      - { name: form, label: Форма заявки, type: string, description: "Ссылка на форму из Яндекс Форм. Пока пусто, кнопки «Оставить заявку» на сайте нет" }
       - name: experience
         label: Опыт
         type: object

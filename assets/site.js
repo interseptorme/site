@@ -137,6 +137,23 @@ for (const nav of document.querySelectorAll('.arrows')) {
   };
   reel.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', mark); mark();
 }
+// Форма заявки: загружается под кнопкой только после нажатия
+const order = document.querySelector('.order-open');
+if (order) order.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const id = order.href.replace(/\/$/, '').split('/').pop();
+  const f = Object.assign(document.createElement('iframe'), { src: order.href + '?iframe=1&theme=dark', name: 'ya-form-' + id, title: 'Заявка на съёмку' });
+  document.head.append(Object.assign(document.createElement('script'), { src: new URL('/_static/embed.js', order.href).href }));
+  order.replaceWith(f); f.scrollIntoView({ block: 'nearest' });
+});
+// Цели для Метрики: срабатывают, только если посетитель разрешил её
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a'); if (!a || !self.ym) return;
+  const h = a.getAttribute('href') || '', go = (name, more) => self.ym(self.METRIKA, 'reachGoal', name, more);
+  if (h.startsWith('tel:')) go('phone'); else if (h.startsWith('mailto:')) go('mail'); else if (h.startsWith('https://t.me/')) go('telegram');
+  else if (a.matches('.order-open')) go('form'); else if (a.matches('.play-here')) go('video', { video: a.dataset.title }); else if (a.matches('.play')) go('video', { video: a.closest('.player')?.dataset.title });
+}, true);
 // Яндекс Метрика: включается только после согласия
 if (self.METRIKA) {
   const KEY = 'metrika', get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -144,13 +161,13 @@ if (self.METRIKA) {
   const run = () => {
     if (self.ym) return;
     self.ym = function () { (self.ym.a = self.ym.a || []).push(arguments); }; self.ym.l = Date.now();
-    document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://mc.yandex.ru/metrika/tag.js' }));
-    self.ym(self.METRIKA, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+    document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://mc.yandex.ru/metrika/tag.js?id=' + self.METRIKA }));
+    self.ym(self.METRIKA, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   };
   const ask = () => {
     if (document.querySelector('.ask')) return;
     const el = (tag, props) => Object.assign(document.createElement(tag), props);
-    const bar = el('div', { className: 'ask' }), text = el('p', { textContent: 'Можно включить Яндекс Метрику? Она сохранит cookie, посчитает посещения и поможет показывать рекламу этого сайта. ' });
+    const bar = el('div', { className: 'ask' }), text = el('p', { textContent: 'Можно включить Яндекс Метрику? Она сохранит cookie, запишет ваш визит (прокрутку и нажатия) и поможет показывать рекламу этого сайта. ' });
     bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Согласие на cookie');
     text.append(el('a', { href: self.PRIVACY, textContent: 'Подробнее' }));
     const btn = (label, v) => { const b = el('button', { type: 'button', textContent: label }); b.onclick = () => { set(v); bar.remove(); if (v === 'yes') run(); }; return b; };
