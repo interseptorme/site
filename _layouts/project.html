@@ -24,7 +24,7 @@
     <div class="case-text">
       <div>
         {% if page.summary and page.summary != '' %}<p class="lead">{{ page.summary | strip | escape | newline_to_br }}</p>{% endif %}
-        {% if cloud != "" %}<h2>За кадром</h2><p class="partners">{{ cloud }}</p>{% endif %}
+        {% if cloud != "" %}<h2>За кадром</h2><p class="tags">{{ cloud }}</p>{% endif %}
         <p class="links">{% if page.video and page.video != '' %}<a href="{{ page.video | escape }}" target="_blank" rel="noopener">Видео не открывается? Смотреть в источнике</a>{% endif %}{% if page.link and page.link != '' %}<a href="{{ page.link | escape }}" target="_blank" rel="noopener">Статья о проекте</a>{% endif %}</p>
       </div>
       <dl>

@@ -34,6 +34,7 @@ layout: null
   {%- endif %}
   <div class="wrap head"><h2>Все проекты</h2>
     <div class="filter" id="filter" role="group" aria-label="Тип проекта" hidden></div></div>
+  {% include tags.html %}{% if cloud != "" %}<div class="wrap by-tag"><h3>За кадром</h3><p class="tags">{{ cloud }}</p></div>{% endif %}
   <div class="board">
   {%- for p in list %}
   {% include strip.html p=p %}
@@ -53,7 +54,6 @@ layout: null
     <div class="side"><h2>С кем работал</h2>
       <h3>Каналы и платформы</h3>{% include partners.html kind="Канал или платформа" %}
       <h3>Продакшны</h3>{% include partners.html kind="Продакшн" %}
-      {% include tags.html %}{% if cloud != "" %}<h3>За кадром</h3><p class="partners">{{ cloud }}</p>{% endif %}
       <h3>Ещё пригодится</h3><ul>{% for x in s.extras %}<li>{{ x | escape }}</li>{% endfor %}</ul></div>
   </div>
 </div></section>
