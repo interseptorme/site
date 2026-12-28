@@ -1,0 +1,6 @@
+{%- comment -%} Облака внизу подборки: сначала своё (include.own), потом остальные. Подсвечено то, что есть в карточках страницы {%- endcomment -%}
+{%- assign gs = "Тип|Клиент|Канал или платформа|Продакшн|Режиссёр|Тэг" | split: "|" -%}{%- assign order = include.own | append: "|" -%}{%- for g in gs -%}{%- if g != include.own -%}{%- assign order = order | append: g | append: "|" -%}{%- endif -%}{%- endfor -%}{%- assign order = order | split: "|" -%}
+{%- for g in order -%}{%- assign full = false -%}{%- if g == include.own -%}{%- assign full = true -%}{%- endif -%}
+{%- if g == "Тэг" -%}{%- include tags.html -%}{%- if cloud != "" %}
+  <h2>За кадром</h2><p class="tags">{{ cloud }}</p>{%- endif -%}{%- else %}
+  <h2>{%- case g -%}{%- when "Тип" -%}Тип проекта{%- when "Клиент" -%}Клиенты{%- when "Продакшн" -%}Продакшны{%- when "Режиссёр" -%}Режиссёры{%- else -%}Каналы и платформы{%- endcase -%}</h2>{%- include partners.html kind=g full=full -%}{%- endif -%}{%- endfor -%}

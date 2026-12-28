@@ -25,8 +25,7 @@
   {% include strip.html p=p mini=true %}
   {%- endfor %}
   </div>{% endif %}
-  {% if cloud != "" %}<h2>За кадром</h2><p class="tags">{{ cloud }}</p>{% endif %}
-  <h2>Режиссёры</h2>{% include partners.html kind="Режиссёр" %}
+  {% include groups.html own="Тэг" %}
   </div>
 </main>
 {% include footer.html %}

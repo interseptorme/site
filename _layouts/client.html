@@ -16,7 +16,7 @@
   <div class="wrap brand-top">
     <nav><a href="{{ '/' | relative_url }}#work">Все проекты</a><a href="{{ '/' | relative_url }}">{{ s.first_name | escape }} {{ s.last_name | escape }}</a></nav>
     <h1>{{ page.title | escape }}</h1>
-    <p class="for">{% if page.kind != "Клиент" %}{{ page.kind | escape }}{% if mine.size > 0 %}, {% if page.kind == "Режиссёр" %}совместных {% endif %}проектов: {{ mine.size }}{% endif %}{% elsif mine.size > 0 %}Проектов: {{ mine.size }}{% endif %}</p>
+    <p class="for">{% if page.kind != "Клиент" and page.kind != "Тип" %}{{ page.kind | escape }}{% if mine.size > 0 %}, {% if page.kind == "Режиссёр" %}совместных {% endif %}проектов: {{ mine.size }}{% endif %}{% elsif mine.size > 0 %}Проектов: {{ mine.size }}{% endif %}</p>
     {% if page.about and page.about != '' %}<p class="about-client">{{ page.about | escape | newline_to_br }}</p>{% elsif mine.size == 0 %}<p class="about-client">О совместной работе расскажу лично. Напишите или позвоните, контакты внизу страницы.</p>{% endif %}
   </div>
   <div class="wrap">{% if mine.size > 0 %}<div class="board mini">
@@ -24,9 +24,7 @@
   {% include strip.html p=p mini=true %}
   {%- endfor %}
   </div>{% endif %}
-  {% if page.kind != "Режиссёр" %}<h2>{% if page.kind == "Продакшн" %}Продакшны{% elsif page.kind == "Клиент" %}Клиенты{% else %}Каналы и платформы{% endif %}</h2>{% include partners.html kind=page.kind %}{% endif %}
-  <h2>Режиссёры</h2>{% include partners.html kind="Режиссёр" %}
-  {% include tags.html %}{% if cloud != "" %}<h2>За кадром</h2><p class="tags">{{ cloud }}</p>{% endif %}
+  {% include groups.html own=page.kind %}
   </div>
 </main>
 {% include footer.html %}

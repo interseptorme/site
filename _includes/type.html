@@ -1,0 +1,2 @@
+{%- comment -%} Тип проекта include.q со ссылкой на подборку, текст include.t {%- endcomment -%}
+{%- assign kp = site.kinds | where: "value", include.q.kind | first -%}{%- if kp and kp.hidden != true and kp.url != page.url -%}<a href="{{ kp.url | relative_url }}">{{ include.t | escape }}</a>{%- else -%}{{ include.t | escape }}{%- endif -%}

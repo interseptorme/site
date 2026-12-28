@@ -11,6 +11,9 @@ collections:
   clients:
     output: true
     permalink: /clients/:name/
+  kinds:
+    output: true
+    permalink: /types/:title/
   directors:
     output: true
     permalink: /directors/:title/
@@ -27,3 +30,5 @@ defaults:
     values: { layout: tag }
   - scope: { path: "", type: directors }
     values: { layout: client, kind: Режиссёр }
+  - scope: { path: "", type: kinds }
+    values: { layout: client, kind: Тип }
