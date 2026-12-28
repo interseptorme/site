@@ -5,7 +5,7 @@ embed_video: true
 collections:
   projects:
     output: true
-    permalink: /projects/:name/
+    permalink: /projects/:title/
   photos:
     output: false
   clients:

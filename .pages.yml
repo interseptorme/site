@@ -30,8 +30,12 @@ content:
       - { name: video, label: Ссылка на видео, type: string, description: "VK Видео, Rutube, YouTube или Vimeo. Скопируйте адрес страницы с роликом" }
       - { name: link, label: Ссылка на статью о проекте, type: string, description: "Если есть" }
       - { name: image, label: Обложка, type: image, options: { media: projects }, description: "Горизонтальная, до 1 МБ. Для YouTube можно не загружать, возьмётся сама" }
-      - { name: story, label: Что было сложного и как решил, type: text, description: "1–2 фразы: люди, смены, локации, сроки" }
-      - { name: unconfirmed, label: Ещё не подтверждено, type: boolean, default: false, description: "Показывает на сайте пометку. Выключите, если проект точно ваш" }
+      - { name: story, label: За кадром, type: text, description: "1–2 фразы: как снимали, что было сложного, сколько людей, смен и локаций" }
+      - name: slug
+        label: Адрес страницы
+        type: string
+        description: "Латинские буквы, цифры и дефис, например synovya-bolshoy-medveditsy. Пусто – адрес подставится сам. Если поменять позже, старые ссылки на страницу перестанут открываться"
+        pattern: { regex: "^([a-z0-9]+(-[a-z0-9]+)*)?$", message: "Только маленькие латинские буквы, цифры и дефис" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
   - name: order
     label: Порядок проектов
