@@ -1,5 +1,6 @@
 {%- assign s = site.data.site -%}{%- include list.html -%}
 {%- assign mine = "" | split: "" -%}{%- for mp in list -%}{%- if mp.backstage contains page.path -%}{%- assign mine = mine | push: mp -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} here: проекты этой страницы, по ним подсвечиваются режиссёры и тэги {%- endcomment -%}{%- assign here = "|" -%}{%- for mp in mine -%}{%- assign here = here | append: mp.url | append: "|" -%}{%- endfor -%}
 {%- include tags.html -%}
 <!DOCTYPE html>
 <html lang="ru">

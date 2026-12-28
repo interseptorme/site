@@ -172,7 +172,7 @@ content:
       - name: metrika
         label: Номер счётчика Яндекс Метрики
         type: string
-        description: "Только цифры. Пока пусто, на сайте нет ни счётчика, ни вопроса про cookie"
+        description: "Только цифры. Пока пусто, счётчика на сайте нет"
         pattern: { regex: "^[0-9]*$", message: "Только цифры, без пробелов" }
       - { name: yandex_verification, label: Код Яндекс Вебмастера, type: string, description: "Способ «Метатег». Вставьте его целиком или только код" }
       - { name: google_verification, label: Код Google Search Console, type: string, description: "Способ «Тег HTML». Вставьте его целиком или только код" }

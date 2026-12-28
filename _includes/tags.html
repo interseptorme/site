@@ -1,5 +1,5 @@
 {%- comment -%} cloud: облако тэгов «За кадром». include.of – только тэги этого проекта, без него все тэги, у которых есть проекты. Нужен list из list.html {%- endcomment -%}
 {%- assign all_t = site.backstage | where_exp: "t", "t.hidden != true" | sort_natural: "title" -%}
 {%- capture cloud -%}{%- for t in all_t -%}{%- if include.of -%}{%- unless include.of.backstage contains t.path -%}{%- continue -%}{%- endunless -%}{%- endif -%}
-{%- assign n = 0 -%}{%- for tp in list -%}{%- if tp.backstage contains t.path -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-{%- if n > 0 or include.of -%}<a href="{{ t.url | relative_url }}"{% if t.url == page.url %} aria-current="page"{% endif %}>{{ t.title | escape }}{% if n > 0 %}<b aria-label="проектов: {{ n }}">{{ n }}</b>{% endif %}</a>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign n = 0 -%}{%- assign lit = false -%}{%- for tp in list -%}{%- if tp.backstage contains t.path -%}{%- assign n = n | plus: 1 -%}{%- if here -%}{%- assign key = tp.url | prepend: "|" | append: "|" -%}{%- if here contains key -%}{%- assign lit = true -%}{%- endif -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if n > 0 or include.of -%}<a href="{{ t.url | relative_url }}"{% if lit %} class="lit"{% endif %}{% if t.url == page.url %} aria-current="page"{% endif %}>{{ t.title | escape }}{% if n > 0 %}<b aria-label="проектов: {{ n }}">{{ n }}</b>{% endif %}</a>{%- endif -%}{%- endfor -%}{%- endcapture -%}

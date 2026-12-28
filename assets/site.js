@@ -147,14 +147,14 @@ if (order) order.addEventListener('click', e => {
   document.head.append(Object.assign(document.createElement('script'), { src: new URL('/_static/embed.js', order.href).href }));
   order.replaceWith(f); f.scrollIntoView({ block: 'nearest' });
 });
-// Цели для Метрики: срабатывают, только если посетитель разрешил её
+// Цели для Метрики: срабатывают, если посетитель её не отключил
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a'); if (!a || !self.ym) return;
   const h = a.getAttribute('href') || '', go = (name, more) => self.ym(self.METRIKA, 'reachGoal', name, more);
   if (h.startsWith('tel:')) go('phone'); else if (h.startsWith('mailto:')) go('mail'); else if (h.startsWith('https://t.me/')) go('telegram');
   else if (a.matches('.order-open')) go('form'); else if (a.matches('.play-here')) go('video', { video: a.dataset.title }); else if (a.matches('.play')) go('video', { video: a.closest('.player')?.dataset.title });
 }, true);
-// Яндекс Метрика: включается только после согласия
+// Яндекс Метрика: работает сразу, отключается на странице «Данные посетителей»
 if (self.METRIKA) {
   const KEY = 'metrika', get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const set = v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} };
@@ -164,22 +164,17 @@ if (self.METRIKA) {
     document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://mc.yandex.ru/metrika/tag.js?id=' + self.METRIKA }));
     self.ym(self.METRIKA, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   };
-  const ask = () => {
-    if (document.querySelector('.ask')) return;
-    const el = (tag, props) => Object.assign(document.createElement(tag), props);
-    const bar = el('div', { className: 'ask' }), text = el('p', { textContent: 'Можно включить Яндекс Метрику? Она сохранит cookie, запишет ваш визит (прокрутку и нажатия) и поможет показывать рекламу этого сайта. ' });
-    bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Согласие на cookie');
-    text.append(el('a', { href: self.PRIVACY, textContent: 'Подробнее' }));
-    const btn = (label, v) => { const b = el('button', { type: 'button', textContent: label }); b.onclick = () => { set(v); bar.remove(); if (v === 'yes') run(); }; return b; };
-    bar.append(text, btn('Разрешить', 'yes'), btn('Отказаться', 'no')); document.body.append(bar);
-  };
-  const was = get();
-  if (was === 'yes') run(); else if (was !== 'no') ask();
+  const off = get() === 'no';
+  if (!off) run();
   const again = document.getElementById('rechoose');
-  if (again) again.onclick = () => {
-    const on = !!self.ym; set(''); 
-    for (const c of document.cookie.split(';')) { const n = c.split('=')[0].trim(); if (n.startsWith('_ym')) for (const d of ['', ';domain=' + location.hostname, ';domain=.' + location.hostname]) document.cookie = n + '=;path=/;max-age=0' + d; }
-    if (on) location.reload(); else ask();
-  };
+  if (again) {
+    again.textContent = off ? 'Включить статистику' : 'Отключить статистику';
+    document.getElementById('stat').textContent = off ? 'Сейчас статистика для вас отключена.' : 'Сейчас статистика включена.';
+    again.onclick = () => {
+      set(off ? '' : 'no');
+      if (!off) for (const c of document.cookie.split(';')) { const n = c.split('=')[0].trim(); if (n.startsWith('_ym')) for (const d of ['', ';domain=' + location.hostname, ';domain=.' + location.hostname]) document.cookie = n + '=;path=/;max-age=0' + d; }
+      location.reload();
+    };
+  }
 }
 }
