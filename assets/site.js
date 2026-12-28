@@ -64,31 +64,101 @@ if (box && kinds.length > 1) {
   }
 }
 if (strips.length) draw();
+// Ленты по кругу: слева и справа от карточек стоит по копии, и во время паузы лента незаметно возвращается к оригиналу
+const loop = box => {
+  const own = [...box.children];
+  const copy = () => own.map(n => {
+    const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+    for (const a of [c, ...c.querySelectorAll('a')]) if (a.matches('a')) a.tabIndex = -1;
+    return c;
+  });
+  let before = [], idle, held = false, mark;
+  const span = () => own[0].offsetLeft - before[0].offsetLeft;          // длина одного круга
+  const jump = x => { const s = box.style.scrollSnapType; box.style.scrollSnapType = 'none'; box.scrollLeft = x; box.style.scrollSnapType = s; };
+  const home = () => {                                                    // вернуться в средний круг
+    if (!before.length) return 0;
+    const w = span(), x = box.scrollLeft, d = x < w / 2 ? w : x >= w * 1.5 ? -w : 0;
+    if (d) jump(x + d);
+    return d;
+  };
+  const note = () => { const l = box.scrollLeft, n = [...box.children].find(k => k.offsetLeft + k.offsetWidth > l); mark = n && [n, l - n.offsetLeft]; };
+  const start = () => {
+    if (before.length || own.length < 3 || box.scrollWidth <= box.clientWidth + 2) return;
+    const last = own[own.length - 1];
+    if (last.offsetLeft + last.offsetWidth - own[0].offsetLeft < box.clientWidth) return;
+    const x = box.scrollLeft; before = copy(); box.prepend(...before); box.append(...copy());
+    jump(x + span()); note();
+  };
+  box.addEventListener('scroll', () => { note(); clearTimeout(idle); idle = setTimeout(() => { if (!held) home(); }, 140); }, { passive: true });
+  box.addEventListener('touchstart', () => { held = true; }, { passive: true });
+  for (const t of ['touchend', 'touchcancel']) box.addEventListener(t, () => { held = false; clearTimeout(idle); idle = setTimeout(home, 140); }, { passive: true });
+  // Фото загрузилось: сразу задаём ту же ширину всем его копиям, чтобы лента не дёргалась
+  box.addEventListener('load', e => {
+    const i = e.target; if (i.tagName !== 'IMG' || !box.matches('.reel')) return;
+    for (const k of box.querySelectorAll('img')) if (k.src === i.src) k.style.aspectRatio = i.naturalWidth / i.naturalHeight;
+    if (before.length && mark) jump(mark[0].offsetLeft + mark[1]);
+    start();
+  }, true);
+  addEventListener('resize', start);
+  start();
+  return { home, on: () => before.length > 0, hold: v => { held = v; if (!v) { clearTimeout(idle); idle = setTimeout(home, 140); } } };
+};
 // Лента любимых проектов: на компьютере листается мышкой, взял и потянул
 const cards = document.getElementById('cards');
 if (cards) {
+  const ring = loop(cards);
   let from = null, start = 0, moved = false;
   cards.addEventListener('dragstart', e => e.preventDefault());
-  cards.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { from = e.clientX; start = cards.scrollLeft; moved = false; } });
+  cards.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { from = e.clientX; start = cards.scrollLeft; moved = false; ring.hold(true); } });
   addEventListener('pointermove', e => {
     if (from === null) return;
     const d = e.clientX - from;
     if (Math.abs(d) > 5) { moved = true; cards.classList.add('drag'); }
-    if (moved) cards.scrollLeft = start - d;
+    if (moved) { cards.scrollLeft = start - d; start += ring.home(); }
   });
-  const drop = () => { from = null; cards.classList.remove('drag'); };
+  const drop = () => { if (from !== null) ring.hold(false); from = null; cards.classList.remove('drag'); };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   cards.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
 }
 // Стрелки ленты фото
 for (const nav of document.querySelectorAll('.arrows')) {
   const reel = document.getElementById(nav.dataset.for), [prev, next] = nav.children;
-  const go = d => reel.scrollBy({ left: d * reel.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const ring = loop(reel);
+  const go = d => { ring.home(); reel.scrollBy({ left: d * reel.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
   prev.onclick = () => go(-1); next.onclick = () => go(1);
   const mark = () => {
     nav.hidden = reel.scrollWidth <= reel.clientWidth + 2;
+    if (ring.on()) { prev.disabled = next.disabled = false; return; }
     prev.disabled = reel.scrollLeft < 4; next.disabled = reel.scrollLeft + reel.clientWidth > reel.scrollWidth - 4;
   };
   reel.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', mark); mark();
+}
+// Яндекс Метрика: включается только после согласия
+if (self.METRIKA) {
+  const KEY = 'metrika', get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const set = v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} };
+  const run = () => {
+    if (self.ym) return;
+    self.ym = function () { (self.ym.a = self.ym.a || []).push(arguments); }; self.ym.l = Date.now();
+    document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://mc.yandex.ru/metrika/tag.js' }));
+    self.ym(self.METRIKA, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  };
+  const ask = () => {
+    if (document.querySelector('.ask')) return;
+    const el = (tag, props) => Object.assign(document.createElement(tag), props);
+    const bar = el('div', { className: 'ask' }), text = el('p', { textContent: 'Можно включить Яндекс Метрику? Она сохранит cookie, посчитает посещения и поможет показывать рекламу этого сайта. ' });
+    bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Согласие на cookie');
+    text.append(el('a', { href: self.PRIVACY, textContent: 'Подробнее' }));
+    const btn = (label, v) => { const b = el('button', { type: 'button', textContent: label }); b.onclick = () => { set(v); bar.remove(); if (v === 'yes') run(); }; return b; };
+    bar.append(text, btn('Разрешить', 'yes'), btn('Отказаться', 'no')); document.body.append(bar);
+  };
+  const was = get();
+  if (was === 'yes') run(); else if (was !== 'no') ask();
+  const again = document.getElementById('rechoose');
+  if (again) again.onclick = () => {
+    const on = !!self.ym; set(''); 
+    for (const c of document.cookie.split(';')) { const n = c.split('=')[0].trim(); if (n.startsWith('_ym')) for (const d of ['', ';domain=' + location.hostname, ';domain=.' + location.hostname]) document.cookie = n + '=;path=/;max-age=0' + d; }
+    if (on) location.reload(); else ask();
+  };
 }
 }

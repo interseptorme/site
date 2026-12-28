@@ -12,7 +12,9 @@ link: ""
 image: ""
 summary: "О чём ролик, одной фразой"
 director: "Имя режиссёра"
-story: "Как снимали и что было сложного. Например: 3 локации за одну смену, 40 человек в группе, ночью пошёл дождь, за два часа нашли павильон и уложились в смету."
+backstage:
+  - _backstage/ulichnaya-syomka.md
+  - _backstage/szhatye-sroki.md
 unconfirmed: false
 hidden: true
 ---

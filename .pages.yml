@@ -30,7 +30,16 @@ content:
       - { name: video, label: Ссылка на видео, type: string, description: "VK Видео, Rutube, YouTube или Vimeo. Скопируйте адрес страницы с роликом" }
       - { name: link, label: Ссылка на статью о проекте, type: string, description: "Если есть" }
       - { name: image, label: Обложка, type: image, options: { media: projects }, description: "Горизонтальная, до 1 МБ. Для YouTube можно не загружать, возьмётся сама" }
-      - { name: story, label: За кадром, type: text, description: "1–2 фразы: как снимали, что было сложного, сколько людей, смен и локаций" }
+      - name: backstage
+        label: "За кадром: тэги"
+        type: reference
+        description: "Выберите один или несколько: сложности и особенности съёмки. Новый тэг сначала добавьте в разделе «За кадром: тэги»"
+        options:
+          collection: backstage
+          multiple: true
+          value: "{path}"
+          label: "{title}"
+          search: "fields.title"
       - name: slug
         label: Адрес страницы
         type: string
@@ -73,6 +82,18 @@ content:
           values: [Клиент, Канал или платформа, Продакшн]
       - { name: about, label: Текст на странице, type: text, description: "Что вместе делали, как работалось. Особенно нужен там, где проектов пока нет" }
       - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую. Можно оставить пустым" }
+      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+  - name: backstage
+    label: "За кадром: тэги"
+    type: collection
+    path: _backstage
+    filename: "tag-{year}{month}{day}{hour}{minute}{second}.md"
+    view:
+      primary: title
+      fields: [title, hidden]
+    fields:
+      - { name: title, label: Тэг, type: string, required: true, description: "Коротко, 1–3 слова: Уличная съёмка, Авто, Награда. Если переименовать, название поменяется у всех проектов" }
+      - { name: about, label: Текст на странице, type: text, description: "Можно оставить пустым" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
   - name: photos
     label: Со съёмок
@@ -122,3 +143,16 @@ content:
           - { name: title, label: Должность, type: string }
           - { name: text, label: Описание, type: text }
       - { name: extras, label: Дополнительно, type: string, list: true }
+  - name: counters
+    label: "Счётчики и поиск"
+    type: file
+    path: _data/counters.yml
+    format: yaml
+    fields:
+      - name: metrika
+        label: Номер счётчика Яндекс Метрики
+        type: string
+        description: "Только цифры. Пока пусто, на сайте нет ни счётчика, ни вопроса про cookie"
+        pattern: { regex: "^[0-9]*$", message: "Только цифры, без пробелов" }
+      - { name: yandex_verification, label: Код Яндекс Вебмастера, type: string, description: "Способ «Метатег». Вставьте его целиком или только код" }
+      - { name: google_verification, label: Код Google Search Console, type: string, description: "Способ «Тег HTML». Вставьте его целиком или только код" }

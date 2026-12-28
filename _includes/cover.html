@@ -5,7 +5,7 @@
 {%- elsif v contains 'youtu.be/' -%}{%- assign id = v | split: 'youtu.be/' | last | split: '?' | first -%}{%- assign cover = 'https://i.ytimg.com/vi/' | append: id | append: '/hqdefault.jpg' -%}
 {%- endif -%}
 {%- assign page_ok = false -%}{%- if v != '' or cover != '' -%}{%- assign page_ok = true -%}{%- endif -%}
-{%- if q.story and q.story != '' -%}{%- assign page_ok = true -%}{%- endif -%}{%- assign tagged = site.photos | where: "project", q.path | where_exp: "f", "f.hidden != true" | sort: "order" -%}{%- if tagged.size > 0 -%}{%- assign page_ok = true -%}{%- endif -%}
+{%- if q.backstage.size > 0 -%}{%- assign page_ok = true -%}{%- endif -%}{%- assign tagged = site.photos | where: "project", q.path | where_exp: "f", "f.hidden != true" | sort: "order" -%}{%- if tagged.size > 0 -%}{%- assign page_ok = true -%}{%- endif -%}
 {%- assign c = 'ad' -%}{%- case q.kind -%}{%- when 'Промо' -%}{%- assign c = 'promo' -%}{%- when 'Клип' -%}{%- assign c = 'clip' -%}{%- when 'Кино' -%}{%- assign c = 'film' -%}{%- when 'ТВ' -%}{%- assign c = 'tv' -%}{%- when 'Соцролик' -%}{%- assign c = 'social' -%}{%- when 'Фото' -%}{%- assign c = 'photo' -%}{%- endcase -%}
 {%- assign thumb = cover | replace: '/hqdefault.jpg', '/mqdefault.jpg' -%}{%- if thumb == '' and tagged.size > 0 -%}{%- assign thumb = tagged[0].image | relative_url -%}{%- endif -%}
 {%- if thumb == '' and v != '' -%}{%- assign thumb = 'data:,' -%}{%- endif -%}

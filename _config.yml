@@ -11,9 +11,14 @@ collections:
   clients:
     output: true
     permalink: /clients/:name/
+  backstage:
+    output: true
+    permalink: /tags/:title/
 exclude: [README.md]
 defaults:
   - scope: { path: "", type: projects }
     values: { layout: project }
   - scope: { path: "", type: clients }
     values: { layout: client }
+  - scope: { path: "", type: backstage }
+    values: { layout: tag }

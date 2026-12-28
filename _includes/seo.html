@@ -1,0 +1,19 @@
+{%- comment -%} seo: адрес страницы, карточка для соцсетей, коды подтверждения. include.title, include.desc, include.image; include.hide=true прячет от поиска {%- endcomment -%}
+{%- assign k = site.data.counters -%}{%- assign full = page.url | replace: "/index.html", "/" | absolute_url -%}
+{%- assign yv = k.yandex_verification | default: "" -%}{%- if yv contains 'content="' -%}{%- assign yv = yv | split: 'content="' | last | split: '"' | first -%}{%- endif -%}
+{%- assign gv = k.google_verification | default: "" -%}{%- if gv contains 'content="' -%}{%- assign gv = gv | split: 'content="' | last | split: '"' | first -%}{%- endif -%}
+<title>{{ include.title | escape }}</title>
+<meta name="description" content="{{ include.desc | strip_html | split: " " | join: " " | truncate: 200 | escape }}">
+<link rel="canonical" href="{{ full }}">
+{% if include.hide %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="{{ s.first_name | escape }} {{ s.last_name | escape }}">
+<meta property="og:url" content="{{ full }}">
+<meta property="og:title" content="{{ include.title | escape }}">
+<meta property="og:description" content="{{ include.desc | strip_html | split: " " | join: " " | truncate: 200 | escape }}">
+{% if include.image and include.image != "" %}<meta property="og:image" content="{{ include.image | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}{% if yv != "" %}<meta name="yandex-verification" content="{{ yv | escape }}">
+{% endif %}{% if gv != "" %}<meta name="google-site-verification" content="{{ gv | escape }}">
+{% endif %}

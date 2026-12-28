@@ -1,16 +1,13 @@
 {%- assign s = site.data.site -%}{%- include cover.html p=page -%}{%- assign my_shots = tagged -%}{%- assign my_what = what -%}{%- assign big = cover -%}{%- assign color = c -%}
+{%- include list.html -%}{%- include tags.html of=page -%}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-{% if page.hidden %}<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}">{% endif %}
-<title>{{ page.title | escape }}{% if page.client and page.client != "" %}, {{ page.client | escape }}{% endif %} – {{ s.first_name | escape }} {{ s.last_name | escape }}</title>
+{% if page.hidden %}<meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}">{% endif %}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{ page.summary | default: page.client | escape }}">
-<meta property="og:title" content="{{ page.title | escape }}{% if page.client and page.client != "" %}, {{ page.client | escape }}{% endif %}">
-<meta property="og:description" content="{{ s.first_name | escape }} {{ s.last_name | escape }}, {{ s.role | downcase | escape }}">
-{% if big != '' %}<meta property="og:image" content="{{ big | absolute_url }}">{% endif %}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
+{% capture ttl %}{{ page.title }}{% if page.client and page.client != "" and page.client != "Полный метр" %}, {{ page.client }}{% endif %}: {{ my_what | downcase }} – {{ s.first_name }} {{ s.last_name }}{% endcapture %}{% capture dsc %}{{ page.summary | strip }} {{ my_what }}{% if page.year %}, {{ page.year }}{% endif %}. {{ s.first_name }} {{ s.last_name }}, {{ page.role | default: s.role | downcase }}.{% endcapture %}
+{% include seo.html title=ttl desc=dsc image=big hide=page.hidden %}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
@@ -27,7 +24,7 @@
     <div class="case-text">
       <div>
         {% if page.summary and page.summary != '' %}<p class="lead">{{ page.summary | strip | escape | newline_to_br }}</p>{% endif %}
-        {% if page.story and page.story != '' %}<h2>За кадром</h2><p class="story">{{ page.story | escape | newline_to_br }}</p>{% endif %}
+        {% if cloud != "" %}<h2>За кадром</h2><p class="partners">{{ cloud }}</p>{% endif %}
         <p class="links">{% if page.video and page.video != '' %}<a href="{{ page.video | escape }}" target="_blank" rel="noopener">Видео не открывается? Смотреть в источнике</a>{% endif %}{% if page.link and page.link != '' %}<a href="{{ page.link | escape }}" target="_blank" rel="noopener">Статья о проекте</a>{% endif %}</p>
       </div>
       <dl>
@@ -41,7 +38,6 @@
   </div>
 </main>
 {% if my_shots.size > 0 %}{% include reel.html shots=my_shots %}{% endif %}
-{%- include list.html -%}
 {%- assign first = nil -%}{%- assign next = nil -%}{%- assign seen = false -%}
 {%- for p in list -%}{%- include cover.html p=p -%}{%- if page_ok -%}
   {%- if first == nil -%}{%- assign first = p -%}{%- endif -%}
