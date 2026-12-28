@@ -45,7 +45,7 @@ layout: null
 {% if shots.size > 0 %}{% include reel.html shots=shots links=true %}{% endif %}
 <section class="about" id="about"><div class="wrap">
   <div class="hello">
-    <div><blockquote>{{ s.quote | escape }}</blockquote>{% if s.about and s.about != "" %}<p class="what-i-do">{{ s.about | strip | escape | newline_to_br }}</p>{% endif %}<p class="cv-get">Скачать резюме: <a href="{{ '/assets/resume/volodin-mobile.pdf' | relative_url }}?v={{ site.time | date: '%s' }}" download="Алексей Володин, резюме.pdf">Мобильный формат</a> <a href="{{ '/assets/resume/volodin-a4.pdf' | relative_url }}?v={{ site.time | date: '%s' }}" download="Алексей Володин, резюме A4.pdf">Стандартный A4</a></p></div>
+    <div><blockquote>{{ s.quote | escape }}</blockquote>{% if s.about and s.about != "" %}<p class="what-i-do">{{ s.about | strip | escape | newline_to_br }}</p>{% endif %}{% capture cvn %}Резюме директора съемочной группы · {{ s.first_name | escape }} {{ s.last_name | escape }}{% endcapture %}<p class="cv-get"><span>Скачать PDF</span><a href="{{ '/assets/resume/volodin-mobile.pdf' | relative_url }}?v={{ site.time | date: '%s' }}" download="{{ cvn }} · Мобильная версия.pdf">{{ cvn }} · Мобильная версия</a><a href="{{ '/assets/resume/volodin-a4.pdf' | relative_url }}?v={{ site.time | date: '%s' }}" download="{{ cvn }} · A4.pdf">{{ cvn }} · A4</a></p></div>
     {% if s.photo and s.photo != '' %}<img src="{{ s.photo | relative_url }}" alt="{{ s.first_name | escape }} {{ s.last_name | escape }}">{% endif %}
   </div>
   <div class="cols">

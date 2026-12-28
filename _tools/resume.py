@@ -23,6 +23,7 @@ def run(setup=None):
             if not g.goto(url + hash_, wait_until="load").ok: sys.exit("нет страницы резюме")
             g.evaluate("document.fonts.ready")
             print(name, "кадров:", g.evaluate("[...document.images].filter(i=>i.naturalWidth>200).length"), "из", g.evaluate("document.querySelectorAll('.c').length+1"))
+            g.evaluate("t => document.title += t", " · A4" if hash_ else " · Мобильная версия")
             f = str(out / (name + ".pdf"))
             if hash_:
                 g.add_style_tag(content="@page{size:A4;margin:11mm 0 9mm}@page:first{margin-top:0}")
