@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 {% if page.hidden %}<meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}">{% endif %}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{% assign lone = page.hidden %}{% if mine.size == 0 %}{% assign lone = true %}{% endif %}{% capture ttl %}{{ page.title }}: проекты – {{ s.first_name }} {{ s.last_name }}{% endcapture %}{% capture dsc %}{{ s.first_name }} {{ s.last_name }}, {{ s.role | downcase }}. Проекты: {% for p in mine limit: 5 %}«{{ p.title }}»{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endcapture %}
+{% assign lone = page.hidden %}{% if mine.size == 0 %}{% assign lone = true %}{% endif %}{% capture ttl %}{{ page.title }}: проекты директора съёмочной группы – {{ s.first_name }} {{ s.last_name }}{% endcapture %}{% capture dsc %}{{ s.first_name }} {{ s.last_name }}, {{ s.role | downcase }}. Проекты: {% for p in mine limit: 5 %}«{{ p.title }}»{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endcapture %}
 {% include seo.html title=ttl desc=dsc hide=lone %}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
@@ -25,6 +25,7 @@
   {%- endfor %}
   </div>{% endif %}
   {% if cloud != "" %}<h2>За кадром</h2><p class="tags">{{ cloud }}</p>{% endif %}
+  <h2>Режиссёры</h2>{% include partners.html kind="Режиссёр" %}
   </div>
 </main>
 {% include footer.html %}

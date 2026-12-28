@@ -9,8 +9,8 @@ layout: null
 <meta charset="utf-8">
 <meta name="claude:search" content="Личный сайт-портфолио директора съёмочной группы: список проектов цветными полосами, опыт, контакты. Проекты фильтруются по типу и раскрываются.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{% capture ttl %}{{ s.first_name }} {{ s.last_name }}, {{ s.role | downcase }}{% if s.city != "" %}, {{ s.city }}{% endif %}{% endcapture %}{% capture dsc %}{{ s.role }} {{ s.first_name }} {{ s.last_name }}. {{ s.intro }} Портфолио: {% for p in favs limit: 2 %}«{{ p.title }}»{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endcapture %}
-{% include seo.html title=ttl desc=dsc image="/assets/photos/camera.jpg" %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ s.first_name | append: " " | append: s.last_name | jsonify }},"jobTitle":{{ s.role | jsonify }},"description":{{ s.intro | jsonify }},"url":{{ "/" | absolute_url | jsonify }}{% if s.photo and s.photo != "" %},"image":{{ s.photo | absolute_url | jsonify }}{% endif %}{% if s.city and s.city != "" %},"address":{"@type":"PostalAddress","addressLocality":{{ s.city | jsonify }}}{% endif %}{% if s.telegram and s.telegram != "" %},"sameAs":[{{ s.telegram | remove: "@" | prepend: "https://t.me/" | jsonify }}]{% endif %}}</script>
+{% capture ttl %}{{ s.first_name }} {{ s.last_name }}, {{ s.role | downcase }}{% if s.city != "" %}, {{ s.city }}{% endif %}: реклама, клипы, промо, кино{% endcapture %}{% capture dsc %}{{ s.first_name }} {{ s.last_name }}. {{ s.about | default: s.intro | strip }} Портфолио: {% for p in favs limit: 2 %}«{{ p.title }}»{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endcapture %}
+{% include seo.html title=ttl desc=dsc image="/assets/photos/camera.jpg" %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ s.first_name | append: " " | append: s.last_name | jsonify }},"jobTitle":{{ s.role | jsonify }},"description":{{ s.about | default: s.intro | strip | jsonify }},"url":{{ "/" | absolute_url | jsonify }}{% if s.photo and s.photo != "" %},"image":{{ s.photo | absolute_url | jsonify }}{% endif %}{% if s.city and s.city != "" %},"address":{"@type":"PostalAddress","addressLocality":{{ s.city | jsonify }}}{% endif %}{% if s.telegram and s.telegram != "" %},"sameAs":[{{ s.telegram | remove: "@" | prepend: "https://t.me/" | jsonify }}]{% endif %}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
@@ -45,7 +45,7 @@ layout: null
 {% if shots.size > 0 %}{% include reel.html shots=shots links=true %}{% endif %}
 <section class="about" id="about"><div class="wrap">
   <div class="hello">
-    <blockquote>{{ s.quote | escape }}</blockquote>
+    <div><blockquote>{{ s.quote | escape }}</blockquote>{% if s.about and s.about != "" %}<p class="what-i-do">{{ s.about | strip | escape | newline_to_br }}</p>{% endif %}</div>
     {% if s.photo and s.photo != '' %}<img src="{{ s.photo | relative_url }}" alt="{{ s.first_name | escape }} {{ s.last_name | escape }}">{% endif %}
   </div>
   <div class="cols">
@@ -54,6 +54,7 @@ layout: null
     <div class="side"><h2>С кем работал</h2>
       <h3>Каналы и платформы</h3>{% include partners.html kind="Канал или платформа" %}
       <h3>Продакшны</h3>{% include partners.html kind="Продакшн" %}
+      <h3>Режиссёры</h3>{% include partners.html kind="Режиссёр" %}
       {% include tags.html %}{% if cloud != "" %}<h3>За кадром</h3><p class="tags">{{ cloud }}</p>{% endif %}</div>
   </div>
 </div></section>

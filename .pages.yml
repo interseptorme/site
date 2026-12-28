@@ -83,6 +83,24 @@ content:
       - { name: about, label: Текст на странице, type: text, description: "Что вместе делали, как работалось. Особенно нужен там, где проектов пока нет" }
       - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую. Можно оставить пустым" }
       - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+  - name: directors
+    label: Режиссёры
+    type: collection
+    path: _directors
+    filename: "director-{year}{month}{day}{hour}{minute}{second}.md"
+    view:
+      primary: title
+      fields: [title, hidden]
+    fields:
+      - { name: title, label: Имя и фамилия, type: string, required: true, description: "Как в поле «Режиссёр» у проекта. Все проекты с этим именем сами попадут на страницу" }
+      - { name: about, label: Текст на странице, type: text, description: "Как вместе работалось. Можно оставить пустым" }
+      - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую" }
+      - name: slug
+        label: Адрес страницы
+        type: string
+        description: "Латинские буквы, цифры и дефис, например ilya-solovev"
+        pattern: { regex: "^([a-z0-9]+(-[a-z0-9]+)*)?$", message: "Только маленькие латинские буквы, цифры и дефис" }
+      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
   - name: backstage
     label: "За кадром: тэги"
     type: collection
@@ -129,6 +147,7 @@ content:
       - { name: role, label: Должность, type: string }
       - { name: intro, label: Коротко о себе, type: text }
       - { name: quote, label: Цитата, type: text }
+      - { name: about, label: Чем занимаюсь, type: text, description: "2–3 фразы под цитатой. Их читают и поисковики, поэтому пишите должность, город и что снимаете" }
       - { name: photo, label: Мой портрет, type: image, options: { media: photos } }
       - { name: city, label: Город, type: string }
       - { name: email, label: Почта, type: string }

@@ -72,22 +72,26 @@ const loop = box => {
     for (const a of [c, ...c.querySelectorAll('a')]) if (a.matches('a')) a.tabIndex = -1;
     return c;
   });
-  let before = [], idle, held = false, mark;
-  const span = () => own[0].offsetLeft - before[0].offsetLeft;          // длина одного круга
+  let sides = 0, copies = [], idle, held = false, mark;                   // sides – сколько копий с каждой стороны
+  const span = () => (own[0].offsetLeft - box.children[0].offsetLeft) / sides;   // длина одного круга
   const jump = x => { const s = box.style.scrollSnapType; box.style.scrollSnapType = 'none'; box.scrollLeft = x; box.style.scrollSnapType = s; };
   const home = () => {                                                    // вернуться в средний круг
-    if (!before.length) return 0;
-    const w = span(), x = box.scrollLeft, d = x < w / 2 ? w : x >= w * 1.5 ? -w : 0;
+    if (!sides) return 0;
+    const w = span(), x = box.scrollLeft, d = -Math.round((x - w * sides) / w) * w;
     if (d) jump(x + d);
     return d;
   };
   const note = () => { const l = box.scrollLeft, n = [...box.children].find(k => k.offsetLeft + k.offsetWidth > l); mark = n && [n, l - n.offsetLeft]; };
   const start = () => {
-    if (before.length || own.length < 3 || box.scrollWidth <= box.clientWidth + 2) return;
-    const last = own[own.length - 1];
-    if (last.offsetLeft + last.offsetWidth - own[0].offsetLeft < box.clientWidth) return;
-    const x = box.scrollLeft; before = copy(); box.prepend(...before); box.append(...copy());
-    jump(x + span()); note();
+    if (own.length < 3 || !sides && box.scrollWidth <= box.clientWidth + 2) return;
+    const last = own[own.length - 1], len = last.offsetLeft + last.offsetWidth - own[0].offsetLeft;
+    if (len < box.clientWidth / 2) return;                                // карточек мало: повторы стояли бы рядом
+    const need = Math.ceil(box.clientWidth * 2 / len);                       // на широком экране копий нужно больше
+    if (need <= sides) return;
+    const x = box.scrollLeft - (sides ? span() * sides : 0);
+    copies.forEach(c => c.remove()); copies = [];
+    for (let k = 0; k < need; k++) { const a = copy(), b = copy(); box.prepend(...a); box.append(...b); copies.push(...a, ...b); }
+    sides = need; jump(x + span() * sides); note();
   };
   box.addEventListener('scroll', () => { note(); clearTimeout(idle); idle = setTimeout(() => { if (!held) home(); }, 140); }, { passive: true });
   box.addEventListener('touchstart', () => { held = true; }, { passive: true });
@@ -96,12 +100,12 @@ const loop = box => {
   box.addEventListener('load', e => {
     const i = e.target; if (i.tagName !== 'IMG' || !box.matches('.reel')) return;
     for (const k of box.querySelectorAll('img')) if (k.src === i.src) k.style.aspectRatio = i.naturalWidth / i.naturalHeight;
-    if (before.length && mark) jump(mark[0].offsetLeft + mark[1]);
+    if (sides && mark) jump(mark[0].offsetLeft + mark[1]);
     start();
   }, true);
   addEventListener('resize', start);
   start();
-  return { home, on: () => before.length > 0, hold: v => { held = v; if (!v) { clearTimeout(idle); idle = setTimeout(home, 140); } } };
+  return { home, on: () => sides > 0, hold: v => { held = v; if (!v) { clearTimeout(idle); idle = setTimeout(home, 140); } } };
 };
 // Лента любимых проектов: на компьютере листается мышкой, взял и потянул
 const cards = document.getElementById('cards');

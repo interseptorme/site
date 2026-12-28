@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 {% if page.hidden %}<meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}">{% endif %}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{% assign lone = page.hidden %}{% if mine.size == 0 %}{% assign lone = true %}{% endif %}{% capture ttl %}{{ page.title }}: проекты – {{ s.first_name }} {{ s.last_name }}{% endcapture %}{% capture dsc %}{{ s.first_name }} {{ s.last_name }}, {{ s.role | downcase }}. Проекты: {% for p in mine limit: 5 %}«{{ p.title }}»{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endcapture %}
+{% assign lone = page.hidden %}{% if mine.size == 0 %}{% assign lone = true %}{% endif %}{% capture ttl %}{{ page.title }}{% if page.kind == "Режиссёр" %}, режиссёр: совместные проекты{% else %}: проекты директора съёмочной группы{% endif %} – {{ s.first_name }} {{ s.last_name }}{% endcapture %}{% capture dsc %}{{ s.first_name }} {{ s.last_name }}, {{ s.role | downcase }}. Проекты: {% for p in mine limit: 5 %}«{{ p.title }}»{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endcapture %}
 {% include seo.html title=ttl desc=dsc hide=lone %}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23454b55'/%3E%3Cpath d='M4 9h24v5H4z' fill='%23ffd43a'/%3E%3Cpath d='M4 18h24v5H4z' fill='%23ff9ec4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
@@ -15,7 +15,7 @@
   <div class="wrap brand-top">
     <nav><a href="{{ '/' | relative_url }}#work">Все проекты</a><a href="{{ '/' | relative_url }}">{{ s.first_name | escape }} {{ s.last_name | escape }}</a></nav>
     <h1>{{ page.title | escape }}</h1>
-    <p class="for">{% if page.kind != "Клиент" %}{{ page.kind | escape }}{% if mine.size > 0 %}, проектов: {{ mine.size }}{% endif %}{% elsif mine.size > 0 %}Проектов: {{ mine.size }}{% endif %}</p>
+    <p class="for">{% if page.kind != "Клиент" %}{{ page.kind | escape }}{% if mine.size > 0 %}, {% if page.kind == "Режиссёр" %}совместных {% endif %}проектов: {{ mine.size }}{% endif %}{% elsif mine.size > 0 %}Проектов: {{ mine.size }}{% endif %}</p>
     {% if page.about and page.about != '' %}<p class="about-client">{{ page.about | escape | newline_to_br }}</p>{% elsif mine.size == 0 %}<p class="about-client">О совместной работе расскажу лично. Напишите или позвоните, контакты внизу страницы.</p>{% endif %}
   </div>
   <div class="wrap">{% if mine.size > 0 %}<div class="board mini">
@@ -23,7 +23,9 @@
   {% include strip.html p=p mini=true %}
   {%- endfor %}
   </div>{% endif %}
-  <h2>{% if page.kind == "Продакшн" %}Продакшны{% elsif page.kind == "Клиент" %}Клиенты{% else %}Каналы и платформы{% endif %}</h2>{% include partners.html kind=page.kind %}
+  {% if page.kind != "Режиссёр" %}<h2>{% if page.kind == "Продакшн" %}Продакшны{% elsif page.kind == "Клиент" %}Клиенты{% else %}Каналы и платформы{% endif %}</h2>{% include partners.html kind=page.kind %}{% endif %}
+  <h2>Режиссёры</h2>{% include partners.html kind="Режиссёр" %}
+  {% include tags.html %}{% if cloud != "" %}<h2>За кадром</h2><p class="tags">{{ cloud }}</p>{% endif %}
   </div>
 </main>
 {% include footer.html %}

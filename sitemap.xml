@@ -7,5 +7,6 @@ layout: null
 <url><loc>{{ '/' | absolute_url }}</loc></url>
 {% for p in list %}{% include cover.html p=p %}{% if page_ok %}<url><loc>{{ p.url | absolute_url }}</loc></url>
 {% endif %}{% endfor %}{% for b in site.clients %}{% unless b.hidden %}{% include mine.html b=b %}{% if mine.size > 0 %}<url><loc>{{ b.url | absolute_url }}</loc></url>
+{% endif %}{% endunless %}{% endfor %}{% for b in site.directors %}{% unless b.hidden %}{% include mine.html b=b %}{% if mine.size > 0 %}<url><loc>{{ b.url | absolute_url }}</loc></url>
 {% endif %}{% endunless %}{% endfor %}{% for t in site.backstage %}{% unless t.hidden %}{% assign n = 0 %}{% for p in list %}{% if p.backstage contains t.path %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% if n > 0 %}<url><loc>{{ t.url | absolute_url }}</loc></url>
 {% endif %}{% endunless %}{% endfor %}</urlset>

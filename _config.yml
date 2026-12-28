@@ -11,6 +11,9 @@ collections:
   clients:
     output: true
     permalink: /clients/:name/
+  directors:
+    output: true
+    permalink: /directors/:title/
   backstage:
     output: true
     permalink: /tags/:title/
@@ -22,3 +25,5 @@ defaults:
     values: { layout: client }
   - scope: { path: "", type: backstage }
     values: { layout: tag }
+  - scope: { path: "", type: directors }
+    values: { layout: client, kind: Режиссёр }
