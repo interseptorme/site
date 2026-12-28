@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: Медиатор
+slug: mediator
 client: START
 kind: Фото
 what: Фото для постеров сериала

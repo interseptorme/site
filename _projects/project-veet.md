@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Veet в большом городе"
+slug: veet
 client: "Veet"
 kind: "Реклама"
 what: ""

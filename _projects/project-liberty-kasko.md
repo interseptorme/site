@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Как не просчитаться"
+slug: liberty-kasko
 client: "КАСКО, Либерти Страхование"
 kind: "Реклама"
 what: ""

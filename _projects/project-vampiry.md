@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Вампиры средней полосы"
+slug: vampiry
 client: "START"
 kind: "Промо"
 what: ""

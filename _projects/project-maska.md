@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Маска"
+slug: maska
 client: "СТС"
 kind: "Реклама"
 what: "Реклама шоу"

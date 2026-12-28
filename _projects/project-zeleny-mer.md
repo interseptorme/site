@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Зелёный мэр"
+slug: zeleny-mer
 client: "Кинопоиск"
 kind: "Фото"
 what: "Фото для промо сериала"

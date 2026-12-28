@@ -47,7 +47,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { c
 const strips = [...document.querySelectorAll('.strip')], box = document.getElementById('filter'), all = document.getElementById('all');
 const FIRST = 12;                                  // сколько проектов видно сразу
 const kinds = [...new Set(strips.map(s => s.dataset.kind))];
-let kind = 'Все', open = strips.length <= FIRST + 2;
+let kind = 'Все', open = !all || strips.length <= FIRST + 2;
 const draw = () => {
   shut();
   strips.forEach((s, i) => s.hidden = kind === 'Все' ? !open && i >= FIRST : s.dataset.kind !== kind);

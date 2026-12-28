@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Сайфай"
+slug: samokat-scifi
 client: "Самокат"
 kind: "Реклама"
 what: ""

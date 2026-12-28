@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Надежда"
+slug: nadezhda
 client: "START"
 kind: "Промо"
 what: ""

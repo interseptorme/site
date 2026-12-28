@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Хороший человек"
+slug: horoshiy-chelovek
 client: "START"
 kind: "Промо"
 what: ""

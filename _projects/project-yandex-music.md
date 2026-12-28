@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "99 рублей"
+slug: yandex-music
 client: "Яндекс Музыка"
 kind: "Реклама"
 what: ""

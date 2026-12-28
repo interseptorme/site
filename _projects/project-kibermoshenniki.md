@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Кибермошенники"
+slug: kibermoshenniki
 client: "Серия роликов"
 kind: "Соцролик"
 what: "Социальные ролики"

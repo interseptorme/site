@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: Осенние заставки
+slug: domashniy-2017
 client: Телеканал «Домашний»
 kind: ТВ
 what: Заставки канала

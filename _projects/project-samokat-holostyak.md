@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Холостяк"
+slug: samokat-holostyak
 client: "Самокат"
 kind: "Реклама"
 what: ""

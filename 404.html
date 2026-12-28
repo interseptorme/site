@@ -1,0 +1,31 @@
+---
+layout: null
+permalink: /404.html
+---
+{%- assign s = site.data.site -%}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Такой страницы нет – {{ s.first_name | escape }} {{ s.last_name | escape }}</title>
+<script>
+// Старые адреса проектов начинались с project-
+{
+  const p = location.pathname, old = { 'project-20261227013824': 'synovya-bolshoy-medveditsy' };
+  const m = p.match(/^\/projects\/(project-[^/]+)\/?$/);
+  if (m) location.replace('/projects/' + (old[m[1]] || m[1].slice(8)) + '/');
+}
+</script>
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<main class="case brand"><div class="wrap brand-top policy">
+<nav><a href="{{ '/' | relative_url }}">{{ s.first_name | escape }} {{ s.last_name | escape }}</a></nav>
+<h1>Такой страницы нет</h1>
+<p>Возможно, адрес поменялся. <a href="{{ '/' | relative_url }}#work">Посмотреть все проекты</a></p>
+</div></main>
+{% include footer.html %}
+</body>
+</html>

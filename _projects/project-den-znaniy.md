@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "День знаний"
+slug: den-znaniy
 client: "Ролик ко Дню знаний"
 kind: "Реклама"
 what: ""

@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Владивосток-2000"
+slug: vladivostok-2000
 client: "Банк России"
 kind: "Реклама"
 what: ""

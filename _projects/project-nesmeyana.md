@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Царевна Несмеяна"
+slug: nesmeyana
 client: "Полный метр"
 kind: "Кино"
 what: ""

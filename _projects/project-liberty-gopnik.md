@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Гопник"
+slug: liberty-gopnik
 client: "Либерти Страхование"
 kind: "Реклама"
 what: ""

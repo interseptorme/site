@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Волшебник Изумрудного города"
+slug: volshebnik
 client: "Полный метр"
 kind: "Кино"
 what: ""

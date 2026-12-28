@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Дети"
+slug: samokat-deti
 client: "Самокат"
 kind: "Реклама"
 what: ""

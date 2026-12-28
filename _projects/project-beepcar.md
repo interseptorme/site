@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Вместе ехать дешевле"
+slug: beepcar
 client: "BeepCar, Mail.ru Group"
 kind: "Реклама"
 what: ""

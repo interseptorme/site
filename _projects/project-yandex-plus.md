@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Плюс ко всему"
+slug: yandex-plus
 client: "Яндекс Плюс"
 kind: "Реклама"
 what: ""

@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Содержанки, сезон 2"
+slug: soderzhanki-2
 client: "START"
 kind: "Промо"
 what: ""

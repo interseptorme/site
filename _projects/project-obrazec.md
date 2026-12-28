@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "ОБРАЗЕЦ: название ролика, клипа или фильма"
+slug: obrazec
 client: "Бренд, артист или канал"
 kind: "Клип"
 what: ""

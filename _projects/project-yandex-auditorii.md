@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Фитнес-клуб"
+slug: yandex-auditorii
 client: "Яндекс Аудитории"
 kind: "Реклама"
 what: ""

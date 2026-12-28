@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Конёк-Горбунок"
+slug: konek-gorbunok
 client: "Полный метр"
 kind: "Кино"
 what: ""

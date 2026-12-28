@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Хорошая девочка"
+slug: horoshaya-devochka
 client: "Телеканал «Домашний»"
 kind: "ТВ"
 what: "Новогодний ролик канала"

@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Контейнер"
+slug: konteyner
 client: "START"
 kind: "Промо"
 what: ""

@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Помощь рядом"
+slug: pomoshch-ryadom
 client: "Яндекс Маркет"
 kind: "Реклама"
 what: ""

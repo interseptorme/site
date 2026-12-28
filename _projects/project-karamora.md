@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Карамора"
+slug: karamora
 client: "START"
 kind: "Промо"
 what: ""

@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Поиск пропавших животных"
+slug: purina
 client: "Purina и Яндекс"
 kind: "Реклама"
 what: ""

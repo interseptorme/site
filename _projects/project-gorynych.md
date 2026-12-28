@@ -1,6 +1,7 @@
 ---
 favorite: true
 title: "Горыныч"
+slug: gorynych
 client: "Полный метр"
 kind: "Кино"
 what: ""

@@ -1,6 +1,7 @@
 ---
 favorite: false
 title: "Первое свидание"
+slug: pervoe-svidanie
 client: "Яндекс и Philips"
 kind: "Реклама"
 what: ""
