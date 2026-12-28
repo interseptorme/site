@@ -2,6 +2,9 @@
 favorite: false
 title: "Гопник"
 slug: liberty-gopnik
+backstage:
+  - _backstage/ulichnaya-syomka.md
+  - _backstage/avto.md
 client: "Либерти Страхование"
 kind: "Реклама"
 what: ""

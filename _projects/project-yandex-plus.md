@@ -2,6 +2,8 @@
 favorite: true
 title: "Плюс ко всему"
 slug: yandex-plus
+backstage:
+  - _backstage/avto.md
 client: "Яндекс Плюс"
 kind: "Реклама"
 what: ""

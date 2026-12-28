@@ -2,6 +2,11 @@
 favorite: false
 title: "Поиск пропавших животных"
 slug: purina
+backstage:
+  - _backstage/ulichnaya-syomka.md
+  - _backstage/nochnaya-syomka.md
+  - _backstage/deti.md
+  - _backstage/zhivotnye.md
 client: "Purina и Яндекс"
 kind: "Реклама"
 what: ""

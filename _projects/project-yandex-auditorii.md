@@ -2,6 +2,8 @@
 favorite: false
 title: "Фитнес-клуб"
 slug: yandex-auditorii
+backstage:
+  - _backstage/szhatye-sroki.md
 client: "Яндекс Аудитории"
 kind: "Реклама"
 what: ""

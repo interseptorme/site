@@ -2,6 +2,8 @@
 favorite: false
 title: "Конёк-Горбунок"
 slug: konek-gorbunok
+backstage:
+  - _backstage/grafika.md
 client: "Полный метр"
 kind: "Кино"
 what: ""

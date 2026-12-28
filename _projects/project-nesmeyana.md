@@ -2,6 +2,12 @@
 favorite: true
 title: "Царевна Несмеяна"
 slug: nesmeyana
+backstage:
+  - _backstage/ulichnye-dekoracii.md
+  - _backstage/ulichnaya-syomka.md
+  - _backstage/nochnaya-syomka.md
+  - _backstage/avto.md
+  - _backstage/grafika.md
 client: "Полный метр"
 kind: "Кино"
 what: ""

@@ -2,6 +2,9 @@
 favorite: false
 title: "Как не просчитаться"
 slug: liberty-kasko
+backstage:
+  - _backstage/ulichnaya-syomka.md
+  - _backstage/avto.md
 client: "КАСКО, Либерти Страхование"
 kind: "Реклама"
 what: ""

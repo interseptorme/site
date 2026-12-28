@@ -2,6 +2,8 @@
 favorite: false
 title: "Сайфай"
 slug: samokat-scifi
+backstage:
+  - _backstage/grafika.md
 client: "Самокат"
 kind: "Реклама"
 what: ""

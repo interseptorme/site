@@ -2,6 +2,8 @@
 favorite: true
 title: "Горыныч"
 slug: gorynych
+backstage:
+  - _backstage/grafika.md
 client: "Полный метр"
 kind: "Кино"
 what: ""

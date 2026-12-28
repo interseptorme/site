@@ -2,6 +2,8 @@
 favorite: false
 title: "Вместе ехать дешевле"
 slug: beepcar
+backstage:
+  - _backstage/avto.md
 client: "BeepCar, Mail.ru Group"
 kind: "Реклама"
 what: ""

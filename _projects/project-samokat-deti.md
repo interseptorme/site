@@ -2,6 +2,8 @@
 favorite: false
 title: "Дети"
 slug: samokat-deti
+backstage:
+  - _backstage/deti.md
 client: "Самокат"
 kind: "Реклама"
 what: ""

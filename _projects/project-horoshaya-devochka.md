@@ -2,6 +2,8 @@
 favorite: false
 title: "Хорошая девочка"
 slug: horoshaya-devochka
+backstage:
+  - _backstage/deti.md
 client: "Телеканал «Домашний»"
 kind: "ТВ"
 what: "Новогодний ролик канала"

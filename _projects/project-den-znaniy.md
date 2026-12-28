@@ -2,6 +2,8 @@
 favorite: false
 title: "День знаний"
 slug: den-znaniy
+backstage:
+  - _backstage/deti.md
 client: "Ролик ко Дню знаний"
 kind: "Реклама"
 what: ""

@@ -2,6 +2,8 @@
 favorite: true
 title: "Волшебник Изумрудного города"
 slug: volshebnik
+backstage:
+  - _backstage/grafika.md
 client: "Полный метр"
 kind: "Кино"
 what: ""
