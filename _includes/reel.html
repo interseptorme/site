@@ -1,11 +1,11 @@
-{%- comment -%} Лента фото. include.shots – фото, include.links – показывать под подписью ссылку на проект {%- endcomment -%}
+{%- comment -%} Лента фото. include.shots – адреса фото, include.links – показывать под подписью ссылку на проект {%- endcomment -%}
 <section class="shots" id="shots">
   <div class="wrap head"><h2>Со съёмок</h2>
     <div class="arrows" data-for="reel"><button type="button" aria-label="Предыдущие фото"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" aria-label="Следующие фото"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
   <div class="reel" id="reel" tabindex="0" role="region" aria-label="Фото со съёмок">
-    {%- for f in include.shots %}
-    <figure><img src="{{ f.image | relative_url }}" alt="{{ f.caption | escape }}" loading="lazy"><figcaption>{{ f.caption | escape }}
-      {%- if include.links and f.project and f.project != '' -%}{%- assign fp = shown | where: "path", f.project | first -%}{%- if fp %}<a href="{{ fp.url | relative_url }}">{{ fp.title | escape }}</a>{%- endif -%}{%- endif -%}</figcaption></figure>
+    {%- for f in include.shots %}{%- assign fc = site.photos | where: "image", f | first %}
+    <figure><img src="{{ f | relative_url }}" alt="{{ fc.caption | default: 'Фото со съёмок' | escape }}" loading="lazy"><figcaption>{{ fc.caption | escape }}
+      {%- if include.links -%}{%- for fp in shown -%}{%- if fp.photos contains f and fp.url != page.url -%}<a href="{{ fp.url | relative_url }}">{{ fp.title | escape }}</a>{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}</figcaption></figure>
     {%- endfor %}
   </div>
 </section>

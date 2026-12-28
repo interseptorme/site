@@ -1,19 +1,15 @@
 ---
+title: Контейнер
 favorite: false
-title: "Контейнер"
-slug: konteyner
-client: "START"
-kind: "Промо"
-what: ""
+kind: _kinds/promo.md
+client:
+- _clients/start.md
+production:
+- _studios/connected.md
+director: []
+backstage: []
 year: 2021
-role: "Директор съёмочной группы"
-production: "Connected"
-director: ""
-video: ""
-link: ""
-image: ""
-summary: "Промо сериала для онлайн-кинотеатра START."
-story: ""
-unconfirmed: false
-hidden: false
+summary: Промо сериала для онлайн-кинотеатра START.
+role: Директор съёмочной группы
+slug: konteyner
 ---

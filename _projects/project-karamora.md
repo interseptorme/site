@@ -1,19 +1,15 @@
 ---
+title: Карамора
 favorite: false
-title: "Карамора"
-slug: karamora
-client: "START"
-kind: "Промо"
-what: ""
+kind: _kinds/promo.md
+client:
+- _clients/start.md
+production:
+- _studios/connected.md
+director: []
+backstage: []
 year: 2022
-role: "Директор съёмочной группы"
-production: "Connected"
-director: ""
-video: ""
-link: ""
-image: ""
-summary: "Съёмка промо сериала для онлайн-кинотеатра START."
-story: ""
-unconfirmed: false
-hidden: false
+summary: Съёмка промо сериала для онлайн-кинотеатра START.
+role: Директор съёмочной группы
+slug: karamora
 ---

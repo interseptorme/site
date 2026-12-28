@@ -1,6 +1,7 @@
 ---
-title: "Промо"
-value: "Промо"
-about: ""
+title: Промо
+about: ''
 hidden: false
+color: promo
+what: Промо сериала
 ---

@@ -1,4 +1,1 @@
-{%- comment -%} hit: относится ли текст include.t к странице include.b (по названию или «Как ещё пишут») {%- endcomment -%}
-{%- assign hit = false -%}{%- include norm.html t=include.t -%}{%- assign hay = norm -%}
-{%- assign names = include.b.title | append: "," | append: include.b.aliases | split: "," -%}
-{%- for nm in names -%}{%- include norm.html t=nm -%}{%- if norm != "  " and norm != " " and hay contains norm -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} больше не используется {%- endcomment -%}

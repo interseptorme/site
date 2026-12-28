@@ -1,6 +1,7 @@
 ---
-title: "Кино"
-value: "Кино"
-about: ""
+title: Кино
+about: ''
 hidden: false
+color: film
+what: Фильм
 ---

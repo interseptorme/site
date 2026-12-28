@@ -1,19 +1,16 @@
 ---
+title: Надежда
 favorite: false
-title: "Надежда"
-slug: nadezhda
-client: "START"
-kind: "Промо"
-what: ""
+kind: _kinds/promo.md
+client:
+- _clients/start.md
+production:
+- _studios/connected.md
+director:
+- _directors/sasha-myasnikova.md
+backstage: []
 year: 2021
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Саша Мясникова"
-video: ""
-link: ""
-image: ""
-summary: "Промо сериала для онлайн-кинотеатра START."
-story: ""
-unconfirmed: false
-hidden: false
+summary: Промо сериала для онлайн-кинотеатра START.
+role: Директор съёмочной группы
+slug: nadezhda
 ---

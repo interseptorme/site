@@ -1,19 +1,17 @@
 ---
+title: Осенние заставки
 favorite: false
-title: "Осенние заставки"
-slug: domashniy-osen
-client: "Телеканал «Домашний»"
-kind: "ТВ"
-what: "Заставки канала"
+kind: _kinds/tv.md
+client:
+- _clients/domashniy.md
+client_text: Телеканал «Домашний»
+production:
+- _studios/connected.md
+director:
+- _directors/andrey-orlov.md
+backstage: []
 year: 2022
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Андрей Орлов"
-video: ""
-link: ""
-image: ""
-summary: ""
-story: ""
-unconfirmed: false
-hidden: false
+what: Заставки канала
+role: Директор съёмочной группы
+slug: domashniy-osen
 ---

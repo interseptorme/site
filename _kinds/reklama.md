@@ -1,6 +1,6 @@
 ---
-title: "Реклама"
-value: "Реклама"
-about: ""
+title: Реклама
+about: ''
 hidden: false
+color: ad
 ---

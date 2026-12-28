@@ -1,19 +1,18 @@
 ---
+title: 99 рублей
 favorite: false
-title: "99 рублей"
-slug: yandex-music
-client: "Яндекс Музыка"
-kind: "Реклама"
-what: ""
+kind: _kinds/reklama.md
+client:
+- _clients/yandex.md
+client_text: Яндекс Музыка
+production:
+- _studios/connected.md
+director:
+- _directors/artem-golenkov.md
+backstage: []
 year: 2018
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Артем Голенков"
-video: "https://www.youtube.com/watch?v=koq2ho48-cs"
-link: ""
-image: ""
-summary: "Рекламный ролик сервиса."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=koq2ho48-cs
+summary: Рекламный ролик сервиса.
+role: Директор съёмочной группы
+slug: yandex-music
 ---

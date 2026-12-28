@@ -1,7 +1,3 @@
 ---
-title: "ProFilm"
-kind: "Продакшн"
-about: ""
-aliases: ""
-hidden: false
+published: false
 ---

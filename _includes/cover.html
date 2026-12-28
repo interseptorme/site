@@ -4,11 +4,11 @@
 {%- elsif v contains 'watch?v=' -%}{%- assign id = v | split: 'v=' | last | split: '&' | first -%}{%- assign cover = 'https://i.ytimg.com/vi/' | append: id | append: '/hqdefault.jpg' -%}
 {%- elsif v contains 'youtu.be/' -%}{%- assign id = v | split: 'youtu.be/' | last | split: '?' | first -%}{%- assign cover = 'https://i.ytimg.com/vi/' | append: id | append: '/hqdefault.jpg' -%}
 {%- endif -%}
-{%- assign page_ok = true -%}{%- assign tagged = site.photos | where: "project", q.path | where_exp: "f", "f.hidden != true" | sort: "order" -%}
-{%- assign c = 'ad' -%}{%- case q.kind -%}{%- when 'Промо' -%}{%- assign c = 'promo' -%}{%- when 'Клип' -%}{%- assign c = 'clip' -%}{%- when 'Кино' -%}{%- assign c = 'film' -%}{%- when 'ТВ' -%}{%- assign c = 'tv' -%}{%- when 'Соцролик' -%}{%- assign c = 'social' -%}{%- when 'Фото' -%}{%- assign c = 'photo' -%}{%- endcase -%}
-{%- assign thumb = cover | replace: '/hqdefault.jpg', '/mqdefault.jpg' -%}{%- if thumb == '' and tagged.size > 0 -%}{%- assign thumb = tagged[0].image | relative_url -%}{%- endif -%}
+{%- assign page_ok = true -%}{%- assign kn = site.kinds | where: "path", q.kind | first -%}
+{%- assign c = kn.color | default: 'film' -%}
+{%- assign thumb = cover | replace: '/hqdefault.jpg', '/mqdefault.jpg' -%}{%- if thumb == '' and q.photos.size > 0 -%}{%- assign thumb = q.photos[0] | relative_url -%}{%- endif -%}
 {%- if thumb == '' and v != '' -%}{%- assign thumb = 'data:,' -%}{%- endif -%}
 {%- comment -%} what: что именно снимали; job: короткая подпись «Промо сериала, директор группы» {%- endcomment -%}
-{%- assign what = q.what | default: "" -%}{%- if what == "" -%}{%- case q.kind -%}{%- when "Промо" -%}{%- assign what = "Промо сериала" -%}{%- when "Кино" -%}{%- assign what = "Фильм" -%}{%- when "Соцролик" -%}{%- assign what = "Социальный ролик" -%}{%- when "ТВ" -%}{%- assign what = "Ролик канала" -%}{%- when "Фото" -%}{%- assign what = "Фотосъёмка" -%}{%- else -%}{%- assign what = q.kind -%}{%- endcase -%}{%- endif -%}
+{%- assign what = q.what | default: kn.what | default: kn.title | default: "" -%}
 {%- assign job = q.role | default: "" -%}{%- if job == "Директор съёмочной группы" -%}{%- assign job = "директор группы" -%}{%- elsif job != "" -%}{%- assign j1 = job | slice: 0 | downcase -%}{%- assign job = job | slice: 1, 200 | prepend: j1 -%}{%- endif -%}
 {%- if job != "" -%}{%- assign job = what | append: ", " | append: job -%}{%- else -%}{%- assign job = what -%}{%- endif -%}

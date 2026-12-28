@@ -1,6 +1,7 @@
 ---
-title: "Фото"
-value: "Фото"
-about: ""
+title: Фото
+about: ''
 hidden: false
+color: film
+what: Фотосъёмка
 ---

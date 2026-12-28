@@ -1,22 +1,19 @@
 ---
+title: Гопник
 favorite: false
-title: "Гопник"
-slug: liberty-gopnik
+kind: _kinds/reklama.md
+client:
+- _clients/liberty.md
+production:
+- _studios/connected.md
+director:
+- _directors/ilya-solovev.md
 backstage:
-  - _backstage/ulichnaya-syomka.md
-  - _backstage/avto.md
-client: "Либерти Страхование"
-kind: "Реклама"
-what: ""
+- _backstage/ulichnaya-syomka.md
+- _backstage/avto.md
 year: 2016
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Илья Соловьев"
-video: "https://www.youtube.com/watch?v=vSAI2doXNMc"
-link: ""
-image: ""
-summary: "Рекламный ролик страховой компании."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=vSAI2doXNMc
+summary: Рекламный ролик страховой компании.
+role: Директор съёмочной группы
+slug: liberty-gopnik
 ---

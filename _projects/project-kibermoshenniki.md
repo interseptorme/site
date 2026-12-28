@@ -1,19 +1,18 @@
 ---
+title: Кибермошенники
 favorite: false
-title: "Кибермошенники"
-slug: kibermoshenniki
-client: "Серия роликов"
-kind: "Соцролик"
-what: "Социальные ролики"
+kind: _kinds/socroliki.md
+client: []
+client_text: Серия роликов
+production:
+- _studios/connected.md
+director:
+- _directors/pavel-zharkov.md
+backstage: []
 year: 2021
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Павел Жарков"
-video: "https://www.youtube.com/watch?v=L67FNFpqFno"
-link: ""
-image: ""
-summary: "Серия роликов о том, как телефонные и сетевые мошенники выманивают деньги. На видео – трейлер."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=L67FNFpqFno
+summary: Серия роликов о том, как телефонные и сетевые мошенники выманивают деньги. На видео – трейлер.
+what: Социальные ролики
+role: Директор съёмочной группы
+slug: kibermoshenniki
 ---

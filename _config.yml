@@ -10,7 +10,10 @@ collections:
     output: false
   clients:
     output: true
-    permalink: /clients/:name/
+    permalink: /clients/:title/
+  studios:
+    output: true
+    permalink: /clients/:title/
   kinds:
     output: true
     permalink: /types/:title/
@@ -26,8 +29,10 @@ defaults:
     values: { layout: project }
   - scope: { path: "", type: clients }
     values: { layout: client }
+  - scope: { path: "", type: studios }
+    values: { layout: client, kind: Продакшн }
   - scope: { path: "", type: backstage }
-    values: { layout: tag }
+    values: { layout: tag, kind: Тэг }
   - scope: { path: "", type: directors }
     values: { layout: client, kind: Режиссёр }
   - scope: { path: "", type: kinds }

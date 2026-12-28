@@ -1,2 +1,1 @@
-{%- comment -%} norm: слова через пробел, без знаков препинания, чтобы «Иви» не нашлось внутри другого слова {%- endcomment -%}
-{%- assign norm = include.t | default: "" | downcase | replace: "«", " " | replace: "»", " " | replace: '"', " " | replace: ",", " " | replace: "/", " " | replace: "(", " " | replace: ")", " " | replace: ".", " " | split: " " | join: " " | prepend: " " | append: " " -%}
+{%- comment -%} больше не используется {%- endcomment -%}

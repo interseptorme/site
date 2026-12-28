@@ -1,6 +1,7 @@
 ---
-title: "Клипы"
-value: "Клип"
-about: ""
+title: Клипы
+about: ''
 hidden: false
+color: promo
+what: Клип
 ---

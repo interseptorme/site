@@ -1,179 +1,267 @@
 media:
-  - { name: projects, label: Кадры проектов, input: assets/projects, output: /assets/projects }
-  - { name: photos, label: Фото со съёмок, input: assets/photos, output: /assets/photos }
+  - { name: photos, label: Все фото со съёмок, input: assets/photos, output: /assets/photos, categories: [image], rename: safe }
+  - { name: projects, label: Обложки проектов, input: assets/projects, output: /assets/projects, categories: [image], rename: safe }
+settings:
+  content:
+    merge: true
 content:
   - name: projects
     label: Проекты
     type: collection
     path: _projects
-    filename: "{year}{month}{day}{hour}{minute}{second}.md"
+    filename: "project-{year}{month}{day}{hour}{minute}{second}.md"
     view:
       primary: title
-      fields: [title, favorite, client, kind, year, hidden]
+      fields: [title, favorite, year, hidden]
+      default: { sort: year, order: desc }
     fields:
-      - { name: favorite, label: "★ Любимый", type: boolean, default: false, description: "Включите, и проект появится крупной карточкой в ленте в начале сайта. Лучше 6–8 таких. Порядок как в разделе «Порядок проектов»" }
       - { name: title, label: Название, type: string, required: true }
-      - { name: client, label: "Клиент, артист или канал", type: string, description: "Если такой есть в разделе «Клиенты, каналы, продакшны», проект сам появится на его странице" }
+      - { name: video, label: Ссылка на видео, type: string, description: "YouTube, VK Видео, Rutube или Vimeo. Скопируйте адрес страницы с роликом" }
+      - { name: year, label: Год, type: number }
       - name: kind
         label: Тип
-        type: select
-        required: true
-        default: Реклама
+        type: reference
         options:
-          values: [Реклама, Промо, Клип, Кино, ТВ, Соцролик, Фото]
-      - { name: what, label: Что именно снимали, type: string, description: "Например: Промо сериала, Заставки канала, Фото для постеров. Если пусто, подставится по типу" }
-      - { name: year, label: Год, type: number }
-      - { name: role, label: Моя роль, type: string, default: Директор съёмочной группы }
-      - { name: production, label: Продакшн, type: string, description: "Несколько пишите через запятую" }
-      - { name: director, label: Режиссёр, type: string }
-      - { name: summary, label: О чём проект, type: text, description: "Одна фраза" }
-      - { name: video, label: Ссылка на видео, type: string, description: "VK Видео, Rutube, YouTube или Vimeo. Скопируйте адрес страницы с роликом" }
-      - { name: link, label: Ссылка на статью о проекте, type: string, description: "Если есть" }
-      - { name: image, label: Обложка, type: image, options: { media: projects }, description: "Горизонтальная, до 1 МБ. Для YouTube можно не загружать, возьмётся сама" }
+          collection: kinds
+          value: "{path}"
+          label: "{title}"
+          search: "fields.title"
+      - name: client
+        label: Клиент или канал
+        type: reference
+        options:
+          collection: clients
+          multiple: true
+          value: "{path}"
+          label: "{title}"
+          search: "fields.title"
+      - name: production
+        label: Продакшн
+        type: reference
+        options:
+          collection: studios
+          multiple: true
+          value: "{path}"
+          label: "{title}"
+          search: "fields.title"
+      - name: director
+        label: Режиссёр
+        type: reference
+        options:
+          collection: directors
+          multiple: true
+          value: "{path}"
+          label: "{title}"
+          search: "fields.title"
       - name: backstage
         label: "За кадром: тэги"
         type: reference
-        description: "Выберите один или несколько: сложности и особенности съёмки. Новый тэг сначала добавьте в разделе «За кадром: тэги»"
         options:
           collection: backstage
           multiple: true
           value: "{path}"
           label: "{title}"
           search: "fields.title"
-      - name: slug
-        label: Адрес страницы
-        type: string
-        description: "Латинские буквы, цифры и дефис, например synovya-bolshoy-medveditsy. Пусто – адрес подставится сам. Если поменять позже, старые ссылки на страницу перестанут открываться"
-        pattern: { regex: "^([a-z0-9]+(-[a-z0-9]+)*)?$", message: "Только маленькие латинские буквы, цифры и дефис" }
-      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
-  - name: order
-    label: Порядок проектов
-    type: file
-    path: _data/order.yml
-    format: yaml
-    fields:
-      - name: projects
-        label: "Перетащите строки: верхняя будет первой на сайте"
-        description: "Новый проект сам встаёт в начало сайта. Чтобы поставить его на другое место, добавьте строку внизу списка, выберите проект и перетащите"
-        type: reference
-        list: true
-        options:
-          collection: projects
-          value: "{path}"
-          label: "{title} – {client}"
-          search: "fields.title,fields.client"
-  - name: clients
-    label: "Клиенты, каналы, продакшны"
-    type: collection
-    path: _clients
-    filename: "client-{year}{month}{day}{hour}{minute}{second}.md"
-    view:
-      primary: title
-      fields: [title, kind, hidden]
-    fields:
-      - { name: title, label: Название, type: string, required: true, description: "Все проекты с этим названием сами попадут на страницу" }
-      - name: kind
-        label: Что это
-        type: select
-        required: true
-        default: Клиент
-        description: "Каналы и продакшны показываются в разделе «С кем работал». Продакшн ищется в поле «Продакшн» проекта, остальное в поле «Клиент»"
-        options:
-          values: [Клиент, Канал или платформа, Продакшн]
-      - { name: about, label: Текст на странице, type: text, description: "Что вместе делали, как работалось. Особенно нужен там, где проектов пока нет" }
-      - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую. Можно оставить пустым" }
-      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
-  - name: directors
-    label: Режиссёры
-    type: collection
-    path: _directors
-    filename: "director-{year}{month}{day}{hour}{minute}{second}.md"
-    view:
-      primary: title
-      fields: [title, hidden]
-    fields:
-      - { name: title, label: Имя и фамилия, type: string, required: true, description: "Как в поле «Режиссёр» у проекта. Все проекты с этим именем сами попадут на страницу" }
-      - { name: about, label: Текст на странице, type: text, description: "Как вместе работалось. Можно оставить пустым" }
-      - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую" }
-      - name: slug
-        label: Адрес страницы
-        type: string
-        description: "Латинские буквы, цифры и дефис, например ilya-solovev"
-        pattern: { regex: "^([a-z0-9]+(-[a-z0-9]+)*)?$", message: "Только маленькие латинские буквы, цифры и дефис" }
-      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
-  - name: backstage
-    label: "За кадром: тэги"
-    type: collection
-    path: _backstage
-    filename: "tag-{year}{month}{day}{hour}{minute}{second}.md"
-    view:
-      primary: title
-      fields: [title, hidden]
-    fields:
-      - { name: title, label: Тэг, type: string, required: true, description: "Коротко, 1–3 слова: Уличная съёмка, Авто, Награда. Если переименовать, название поменяется у всех проектов" }
-      - { name: about, label: Текст на странице, type: text, description: "Можно оставить пустым" }
-      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
-  - name: photos
-    label: Со съёмок
-    type: collection
-    path: _photos
-    filename: "photo-{year}{month}{day}{hour}{minute}{second}.md"
-    view:
-      primary: caption
-      fields: [caption, image, project, order, hidden]
-    fields:
-      - { name: image, label: Фото, type: image, required: true, options: { media: photos }, description: "До 1 МБ. Проверьте, что люди в кадре не против" }
-      - { name: caption, label: Подпись, type: string, required: true }
-      - name: project
-        label: С какого проекта
-        type: reference
-        description: "Выберите проект, и фото появится внизу его страницы. Можно оставить пустым"
-        options:
-          collection: projects
-          value: "{path}"
-          label: "{title} – {client}"
-          search: "fields.title,fields.client"
-      - { name: on_main, label: Показывать в ленте на главной, type: boolean, default: true, description: "Выключите, если фото нужно только на странице проекта" }
-      - { name: order, label: Порядок, type: number, description: "Меньше число – левее. Пусто – в самом начале" }
-      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
-  - name: site
-    label: Обо мне и контакты
-    type: file
-    path: _data/site.yml
-    format: yaml
-    fields:
-      - { name: first_name, label: Имя, type: string, required: true }
-      - { name: last_name, label: Фамилия, type: string, required: true }
-      - { name: role, label: Должность, type: string }
-      - { name: intro, label: Коротко о себе, type: text }
-      - { name: quote, label: Цитата, type: text }
-      - { name: about, label: Чем занимаюсь, type: text, description: "2–3 фразы под цитатой. Их читают и поисковики, поэтому пишите должность, город и что снимаете" }
-      - { name: photo, label: Мой портрет, type: image, options: { media: photos } }
-      - { name: photo_a4, label: Портрет для резюме A4, type: image, options: { media: photos }, description: "Вырезанный, на прозрачном фоне. Если убрать, в A4 встанет обычный портрет" }
-      - { name: city, label: Город, type: string }
-      - { name: email, label: Почта, type: string }
-      - { name: phone, label: Телефон, type: string, description: "Будет виден всем. Можно оставить пустым" }
-      - { name: telegram, label: Telegram, type: string, description: "Только имя, без @" }
-      - { name: form, label: Форма заявки, type: string, description: "Ссылка на форму из Яндекс Форм. Пока пусто, кнопки «Оставить заявку» на сайте нет" }
-      - name: experience
-        label: Опыт
+      - name: add
+        label: Нет в списке? Добавьте здесь
         type: object
-        list: true
+        description: "Выберите, что добавить, и впишите название. После сохранения пункт появится в списках и получит свою страницу, обычно через пару минут"
+        list:
+          collapsible: { summary: "{fields.what}: {fields.name}" }
         fields:
-          - { name: years, label: Годы, type: string }
-          - { name: title, label: Должность, type: string }
-          - { name: text, label: Описание, type: text }
-      - { name: extras, label: Дополнительно, type: string, list: true }
-  - name: counters
-    label: "Счётчики и поиск"
-    type: file
-    path: _data/counters.yml
-    format: yaml
-    fields:
-      - name: metrika
-        label: Номер счётчика Яндекс Метрики
+          - name: what
+            label: Что добавить
+            type: select
+            required: true
+            options:
+              values: [Клиент, Канал или платформа, Продакшн, Режиссёр, Тип проекта, Тэг]
+          - { name: name, label: Название или имя, type: string, required: true }
+      - { name: photos, label: Фото со съёмок, type: image, options: { media: photos, multiple: true }, description: "Загрузите новые или отметьте галочками уже загруженные, можно сразу несколько. Они появятся на странице проекта и во всех подборках, куда он входит" }
+      - { name: summary, label: О чём проект, type: text, description: "Одна фраза" }
+      - { name: favorite, label: "★ Любимый", type: boolean, default: false, description: "Попадёт в ленту крупных карточек в начале сайта. Лучше 6–8 таких" }
+      - { name: role, label: Моя роль, type: string, default: Директор съёмочной группы }
+      - { name: what, label: Что именно снимали, type: string, description: "Например: Заставки канала. Если пусто, подставится по типу" }
+      - { name: client_text, label: Своя подпись вместо клиента, type: string, description: "Обычно пусто. Нужна, если на карточке надо написать иначе: клиент Яндекс, а на карточке «Яндекс Музыка»" }
+      - { name: image, label: Обложка, type: image, options: { media: projects }, description: "Для YouTube не нужна, возьмётся сама" }
+      - { name: link, label: Ссылка на статью о проекте, type: string }
+      - name: slug
+        label: Адрес страницы
         type: string
-        description: "Только цифры. Пока пусто, счётчика на сайте нет"
-        pattern: { regex: "^[0-9]*$", message: "Только цифры, без пробелов" }
-      - { name: yandex_verification, label: Код Яндекс Вебмастера, type: string, description: "Способ «Метатег». Вставьте его целиком или только код" }
-      - { name: google_verification, label: Код Google Search Console, type: string, description: "Способ «Тег HTML». Вставьте его целиком или только код" }
+        description: "Подставится сам из названия. Если поменять, старые ссылки перестанут открываться"
+        pattern: { regex: "^([a-z0-9]+(-[a-z0-9]+)*)?$", message: "Только маленькие латинские буквы, цифры и дефис" }
+      - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+  - name: order_group
+    label: Порядок на сайте
+    type: group
+    items:
+      - name: order
+        label: Порядок проектов
+        type: file
+        path: _data/order.yml
+        format: yaml
+        fields:
+          - name: projects
+            label: "Перетащите строки: верхняя будет первой на сайте"
+            description: "Новый проект сам встаёт наверх"
+            type: reference
+            list: true
+            options:
+              collection: projects
+              value: "{path}"
+              label: "{title}, {year}"
+              search: "fields.title"
+      - name: reel
+        label: Лента фото на главной
+        type: file
+        path: _data/reel.yml
+        format: yaml
+        fields:
+          - { name: photos, label: Фото в ленте, type: image, options: { media: photos, multiple: true }, description: "Новые фото сами встают в начало. Лишнее уберите из ленты, само фото останется. Порядок меняется перетаскиванием" }
+      - name: photos
+        label: Подписи к фото
+        type: collection
+        path: _photos
+        filename: "photo-{year}{month}{day}{hour}{minute}{second}.md"
+        operations: { create: false, rename: false, delete: false }
+        view:
+          primary: caption
+          fields: [image, caption]
+        fields:
+          - { name: image, label: Фото, type: image, required: true, readonly: true, options: { media: photos } }
+          - { name: caption, label: Подпись, type: string, description: "Одна живая фраза. Можно оставить пустым" }
+  - name: lists
+    label: Списки
+    type: group
+    items:
+      - name: clients
+        label: Клиенты и каналы
+        type: collection
+        path: _clients
+        filename: "new-{year}{month}{day}{hour}{minute}{second}.md"
+        view:
+          primary: title
+          fields: [title, kind, hidden]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Название, type: string, required: true }
+          - name: kind
+            label: Что это
+            type: select
+            required: true
+            default: Клиент
+            options:
+              values: [Клиент, Канал или платформа]
+          - { name: about, label: Текст на странице, type: text, description: "Можно оставить пустым" }
+          - { name: photos, label: Фото со съёмок, type: image, options: { media: photos, multiple: true }, description: "Отметьте свои фото для этой страницы. Фото из связанных проектов добавятся сами" }
+          - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую, чтобы не создать второй такой же пункт" }
+          - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+      - name: studios
+        label: Продакшны
+        type: collection
+        path: _studios
+        filename: "new-{year}{month}{day}{hour}{minute}{second}.md"
+        view:
+          primary: title
+          fields: [title, hidden]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Название, type: string, required: true }
+          - { name: about, label: Текст на странице, type: text, description: "Можно оставить пустым" }
+          - { name: photos, label: Фото со съёмок, type: image, options: { media: photos, multiple: true }, description: "Отметьте свои фото для этой страницы. Фото из связанных проектов добавятся сами" }
+          - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую, чтобы не создать второй такой же пункт" }
+          - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+      - name: directors
+        label: Режиссёры
+        type: collection
+        path: _directors
+        filename: "new-{year}{month}{day}{hour}{minute}{second}.md"
+        view:
+          primary: title
+          fields: [title, hidden]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Имя и фамилия, type: string, required: true }
+          - { name: about, label: Текст на странице, type: text, description: "Можно оставить пустым" }
+          - { name: photos, label: Фото со съёмок, type: image, options: { media: photos, multiple: true }, description: "Отметьте свои фото для этой страницы. Фото из связанных проектов добавятся сами" }
+          - { name: aliases, label: Как ещё пишут, type: string, description: "Другие написания через запятую, чтобы не создать второй такой же пункт" }
+          - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+      - name: kinds
+        label: Типы проектов
+        type: collection
+        path: _kinds
+        filename: "new-{year}{month}{day}{hour}{minute}{second}.md"
+        view:
+          primary: title
+          fields: [title, hidden]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Название, type: string, required: true }
+          - name: color
+            label: Цвет карточек
+            type: select
+            default: film
+            options:
+              values: [{ value: ad, label: Жёлтый }, { value: promo, label: Розовый }, { value: film, label: Белый }]
+          - { name: what, label: Подпись на карточке, type: string, description: "Например, у типа «Кино» на карточке написано «Фильм». Если пусто, будет название типа" }
+          - { name: about, label: Текст на странице, type: text, description: "Можно оставить пустым" }
+          - { name: photos, label: Фото со съёмок, type: image, options: { media: photos, multiple: true }, description: "Отметьте свои фото для этой страницы. Фото из связанных проектов добавятся сами" }
+          - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+      - name: backstage
+        label: "За кадром: тэги"
+        type: collection
+        path: _backstage
+        filename: "new-{year}{month}{day}{hour}{minute}{second}.md"
+        view:
+          primary: title
+          fields: [title, hidden]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Тэг, type: string, required: true }
+          - { name: about, label: Текст на странице, type: text, description: "Можно оставить пустым" }
+          - { name: photos, label: Фото со съёмок, type: image, options: { media: photos, multiple: true }, description: "Отметьте свои фото для этой страницы. Фото из связанных проектов добавятся сами" }
+          - { name: hidden, label: Скрыть с сайта, type: boolean, default: false }
+  - name: about_group
+    label: Обо мне и настройки
+    type: group
+    items:
+      - name: site
+        label: Обо мне и контакты
+        type: file
+        path: _data/site.yml
+        format: yaml
+        fields:
+          - { name: first_name, label: Имя, type: string, required: true }
+          - { name: last_name, label: Фамилия, type: string, required: true }
+          - { name: role, label: Должность, type: string }
+          - { name: intro, label: Коротко о себе, type: text }
+          - { name: quote, label: Цитата, type: text }
+          - { name: about, label: Чем занимаюсь, type: text, description: "2–3 фразы под цитатой. Их читают и поисковики, поэтому пишите должность, город и что снимаете" }
+          - { name: photo, label: Мой портрет, type: image, options: { media: photos } }
+          - { name: photo_a4, label: Портрет для резюме A4, type: image, options: { media: photos }, description: "Вырезанный, на прозрачном фоне. Если убрать, в A4 встанет обычный портрет" }
+          - { name: city, label: Город, type: string }
+          - { name: email, label: Почта, type: string }
+          - { name: phone, label: Телефон, type: string, description: "Будет виден всем. Можно оставить пустым" }
+          - { name: telegram, label: Telegram, type: string, description: "Только имя, без @" }
+          - { name: form, label: Форма заявки, type: string, description: "Ссылка на форму из Яндекс Форм. Пока пусто, кнопки «Оставить заявку» на сайте нет" }
+          - name: experience
+            label: Опыт
+            type: object
+            list: true
+            fields:
+              - { name: years, label: Годы, type: string }
+              - { name: title, label: Должность, type: string }
+              - { name: text, label: Описание, type: text }
+          - { name: extras, label: Дополнительно, type: string, list: true }
+      - name: counters
+        label: "Счётчики и поиск"
+        type: file
+        path: _data/counters.yml
+        format: yaml
+        fields:
+          - name: metrika
+            label: Номер счётчика Яндекс Метрики
+            type: string
+            description: "Только цифры. Пока пусто, счётчика на сайте нет"
+            pattern: { regex: "^[0-9]*$", message: "Только цифры, без пробелов" }
+          - { name: yandex_verification, label: Код Яндекс Вебмастера, type: string, description: "Способ «Метатег». Вставьте его целиком или только код" }
+          - { name: google_verification, label: Код Google Search Console, type: string, description: "Способ «Тег HTML». Вставьте его целиком или только код" }

@@ -1,19 +1,17 @@
 ---
+title: Вампиры средней полосы
 favorite: true
-title: "Вампиры средней полосы"
-slug: vampiry
-client: "START"
-kind: "Промо"
-what: ""
+kind: _kinds/promo.md
+client:
+- _clients/start.md
+production:
+- _studios/connected.md
+director:
+- _directors/anton-borovoy.md
+backstage: []
 year: 2021
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Антон Боровой"
-video: "https://www.youtube.com/watch?v=BUYXHBrxSlM"
-link: ""
-image: ""
-summary: "Промо сериала для онлайн-кинотеатра START."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=BUYXHBrxSlM
+summary: Промо сериала для онлайн-кинотеатра START.
+role: Директор съёмочной группы
+slug: vampiry
 ---

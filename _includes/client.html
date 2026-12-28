@@ -1,5 +1,1 @@
-{%- comment -%} brand: страница, к которой относится текст include.t; studio=true ищет среди продакшнов, иначе среди клиентов и каналов {%- endcomment -%}
-{%- assign brand = nil -%}
-{%- for b in site.clients -%}{%- if b.hidden or brand -%}{%- continue -%}{%- endif -%}
-{%- if include.studio and b.kind != "Продакшн" -%}{%- continue -%}{%- endif -%}{%- if b.kind == "Продакшн" -%}{%- unless include.studio -%}{%- continue -%}{%- endunless -%}{%- endif -%}
-{%- include match.html t=include.t b=b -%}{%- if hit -%}{%- assign brand = b -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} больше не используется {%- endcomment -%}

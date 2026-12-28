@@ -1,21 +1,19 @@
 ---
+title: Горыныч
 favorite: true
-title: "Горыныч"
-slug: gorynych
+kind: _kinds/kino.md
+client:
+- _clients/kino.md
+production:
+- _studios/stv.md
+- _studios/cgf.md
+director:
+- _directors/dmitriy-honin.md
 backstage:
-  - _backstage/grafika.md
-client: "Полный метр"
-kind: "Кино"
-what: ""
+- _backstage/grafika.md
 year: 2025
-role: "Участие в создании 3D-моделей"
-production: "СТВ, CGF"
-director: "Дмитрий Хонин"
-video: "https://www.youtube.com/watch?v=ceuqnZhjWfM"
-link: ""
-image: ""
-summary: "Сказочная комедия о моряке, который нырнул на батискафе, а вынырнул в сказке."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=ceuqnZhjWfM
+summary: Сказочная комедия о моряке, который нырнул на батискафе, а вынырнул в сказке.
+role: Участие в создании 3D-моделей
+slug: gorynych
 ---

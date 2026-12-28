@@ -1,19 +1,17 @@
 ---
+title: Маска
 favorite: false
-title: "Маска"
-slug: maska
-client: "СТС"
-kind: "Реклама"
-what: "Реклама шоу"
+kind: _kinds/reklama.md
+client:
+- _clients/sts.md
+production:
+- _studios/connected.md
+director:
+- _directors/andrey-orlov.md
+backstage: []
 year: 2022
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Андрей Орлов"
-video: ""
-link: ""
-image: ""
-summary: "Рекламные ролики шоу «Маска»."
-story: ""
-unconfirmed: false
-hidden: false
+summary: Рекламные ролики шоу «Маска».
+what: Реклама шоу
+role: Директор съёмочной группы
+slug: maska
 ---

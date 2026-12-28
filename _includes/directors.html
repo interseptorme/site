@@ -1,2 +1,1 @@
-{%- comment -%} Имена режиссёров из include.t, со ссылкой, если у режиссёра есть страница {%- endcomment -%}
-{% assign parts = include.t | split: "," %}{% for one in parts %}{% assign pt = one | strip %}{% assign dir = nil %}{% for b in site.directors %}{% if b.hidden or dir %}{% continue %}{% endif %}{% include match.html t=pt b=b %}{% if hit %}{% assign dir = b %}{% endif %}{% endfor %}{% if dir %}<a href="{{ dir.url | relative_url }}">{{ pt | escape }}</a>{% else %}{{ pt | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+{%- include names.html v=include.v of="directors" -%}{{ names }}

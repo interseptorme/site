@@ -1,21 +1,20 @@
 ---
+title: Волшебник Изумрудного города
 favorite: true
-title: "Волшебник Изумрудного города"
-slug: volshebnik
+kind: _kinds/kino.md
+client:
+- _clients/kino.md
+production:
+- _studios/tsentral-partnership.md
+- _studios/kinoslovo.md
+- _studios/cgf.md
+director:
+- _directors/igor-voloshin.md
 backstage:
-  - _backstage/grafika.md
-client: "Полный метр"
-kind: "Кино"
-what: ""
+- _backstage/grafika.md
 year: 2025
-role: "Ассистент продюсера"
-production: "Централ Партнершип, Кинослово, CGF"
-director: "Игорь Волошин"
-video: "https://www.youtube.com/watch?v=PJbYbHaUAW0"
-link: ""
-image: ""
-summary: "Киносказка по книге Александра Волкова. Первая часть, «Дорога из жёлтого кирпича»."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=PJbYbHaUAW0
+summary: Киносказка по книге Александра Волкова. Первая часть, «Дорога из жёлтого кирпича».
+role: Ассистент продюсера
+slug: volshebnik
 ---

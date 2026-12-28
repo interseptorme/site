@@ -1,5 +1,6 @@
 {%- assign s = site.data.site -%}{%- include list.html -%}
 {%- assign mine = "" | split: "" -%}{%- for mp in list -%}{%- if mp.backstage contains page.path -%}{%- assign mine = mine | push: mp -%}{%- endif -%}{%- endfor -%}
+{%- include shots.html own=page.photos -%}
 {%- comment -%} here: проекты этой страницы, по ним подсвечиваются режиссёры и тэги {%- endcomment -%}{%- assign here = "|" -%}{%- for mp in mine -%}{%- assign here = here | append: mp.url | append: "|" -%}{%- endfor -%}
 {%- include tags.html -%}
 <!DOCTYPE html>
@@ -25,7 +26,9 @@
   {% include strip.html p=p mini=true %}
   {%- endfor %}
   </div>{% endif %}
-  {% include groups.html own="Тэг" %}
+</div>
+  {% if shots.size > 0 %}{% include reel.html shots=shots links=true %}{% endif %}
+  <div class="wrap">  {% include groups.html own="Тэг" %}
   </div>
 </main>
 {% include footer.html %}

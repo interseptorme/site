@@ -1,0 +1,2 @@
+{%- comment -%} shots: фото подборки – свои (include.own) и всех её проектов (mine), без повторов {%- endcomment -%}
+{%- assign shots = "" | split: "" -%}{%- for sf in include.own -%}{%- assign shots = shots | push: sf -%}{%- endfor -%}{%- for sp in mine -%}{%- for sf in sp.photos -%}{%- assign shots = shots | push: sf -%}{%- endfor -%}{%- endfor -%}{%- assign shots = shots | uniq -%}

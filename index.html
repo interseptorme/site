@@ -16,7 +16,7 @@ layout: null
 </head>
 <body>
 <header class="hero">
-  <nav><a href="#work">Проекты</a>{% assign n = site.photos | where_exp: "p", "p.hidden != true" %}{% if n.size > 0 %}<a href="#shots">Со съёмок</a>{% endif %}<a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
+  <nav><a href="#work">Проекты</a>{% assign shots = site.data.reel.photos %}{% if shots.size > 0 %}<a href="#shots">Со съёмок</a>{% endif %}<a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
   <div class="hero-text">
     <h1>{{ s.first_name | escape }} {{ s.last_name | escape }}</h1>
     <div><p class="role">{{ s.role | escape }}</p>
@@ -41,7 +41,6 @@ layout: null
   </div>
   <div class="wrap"><button type="button" class="all" id="all" hidden></button></div>
 </section>
-{%- assign shots = site.photos | where_exp: "p", "p.hidden != true" | where_exp: "p", "p.on_main != false" | sort: "order" %}
 {% if shots.size > 0 %}{% include reel.html shots=shots links=true %}{% endif %}
 <section class="about" id="about"><div class="wrap">
   <div class="hello">

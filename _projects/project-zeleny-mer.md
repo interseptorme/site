@@ -1,19 +1,16 @@
 ---
+title: Зелёный мэр
 favorite: false
-title: "Зелёный мэр"
-slug: zeleny-mer
-client: "Кинопоиск"
-kind: "Фото"
-what: "Фото для промо сериала"
+kind: _kinds/foto.md
+client:
+- _clients/kinopoisk.md
+production:
+- _studios/connected.md
+director: []
+backstage: []
 year: 2021
-role: "Директор съёмочной группы"
-production: "Connected"
-director: ""
-video: ""
-link: ""
-image: ""
-summary: "Фотосъёмка для промо сериала."
-story: ""
-unconfirmed: false
-hidden: false
+summary: Фотосъёмка для промо сериала.
+what: Фото для промо сериала
+role: Директор съёмочной группы
+slug: zeleny-mer
 ---

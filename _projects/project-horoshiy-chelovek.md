@@ -1,19 +1,16 @@
 ---
+title: Хороший человек
 favorite: true
-title: "Хороший человек"
-slug: horoshiy-chelovek
-client: "START"
-kind: "Промо"
-what: ""
+kind: _kinds/promo.md
+client:
+- _clients/start.md
+production:
+- _studios/connected.md
+director: []
+backstage: []
 year: 2020
-role: "Директор съёмочной группы"
-production: "Connected"
-director: ""
-video: "https://www.youtube.com/watch?v=ZEScXSQ_0Jk"
-link: ""
-image: ""
-summary: "Промокампания сериала для онлайн-кинотеатра START."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=ZEScXSQ_0Jk
+summary: Промокампания сериала для онлайн-кинотеатра START.
+role: Директор съёмочной группы
+slug: horoshiy-chelovek
 ---

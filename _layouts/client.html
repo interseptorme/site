@@ -1,5 +1,6 @@
 {%- assign s = site.data.site -%}{%- include list.html -%}
 {%- include mine.html b=page -%}
+{%- include shots.html own=page.photos -%}
 {%- comment -%} here: проекты этой страницы, по ним подсвечиваются режиссёры и тэги {%- endcomment -%}{%- assign here = "|" -%}{%- for mp in mine -%}{%- assign here = here | append: mp.url | append: "|" -%}{%- endfor -%}
 <!DOCTYPE html>
 <html lang="ru">
@@ -24,7 +25,9 @@
   {% include strip.html p=p mini=true %}
   {%- endfor %}
   </div>{% endif %}
-  {% include groups.html own=page.kind %}
+</div>
+  {% if shots.size > 0 %}{% include reel.html shots=shots links=true %}{% endif %}
+  <div class="wrap">  {% include groups.html own=page.kind %}
   </div>
 </main>
 {% include footer.html %}

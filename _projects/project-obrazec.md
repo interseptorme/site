@@ -1,21 +1,17 @@
 ---
+title: 'ОБРАЗЕЦ: название ролика, клипа или фильма'
 favorite: false
-title: "ОБРАЗЕЦ: название ролика, клипа или фильма"
-slug: obrazec
-client: "Бренд, артист или канал"
-kind: "Клип"
-what: ""
-year: 2026
-role: "Директор съёмочной группы"
-production: "Название продакшна"
-video: ""
-link: ""
-image: ""
-summary: "О чём ролик, одной фразой"
-director: "Имя режиссёра"
+kind: _kinds/klipy.md
+client: []
+client_text: Бренд, артист или канал
+production: []
+director: []
 backstage:
-  - _backstage/ulichnaya-syomka.md
-  - _backstage/szhatye-sroki.md
-unconfirmed: false
+- _backstage/ulichnaya-syomka.md
+- _backstage/szhatye-sroki.md
+year: 2026
+summary: О чём ролик, одной фразой
+role: Директор съёмочной группы
+slug: obrazec
 hidden: true
 ---

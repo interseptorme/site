@@ -1,19 +1,17 @@
 ---
+title: Содержанки, сезон 2
 favorite: true
-title: "Содержанки, сезон 2"
-slug: soderzhanki-2
-client: "START"
-kind: "Промо"
-what: ""
+kind: _kinds/promo.md
+client:
+- _clients/start.md
+production:
+- _studios/connected.md
+director:
+- _directors/sasha-myasnikova.md
+backstage: []
 year: 2020
-role: "Директор съёмочной группы"
-production: "Connected"
-director: "Саша Мясникова"
-video: "https://www.youtube.com/watch?v=eW1xDogx920"
-link: ""
-image: ""
-summary: "Промо второго сезона сериала для онлайн-кинотеатра START."
-story: ""
-unconfirmed: false
-hidden: false
+video: https://www.youtube.com/watch?v=eW1xDogx920
+summary: Промо второго сезона сериала для онлайн-кинотеатра START.
+role: Директор съёмочной группы
+slug: soderzhanki-2
 ---
